@@ -1298,22 +1298,22 @@ echo "$USER ALL=(root) NOPASSWD: /sbin/shutdown" > /etc/sudoers.d/shutdown
 **Provenance:** source-read — file: src/lichess_analyzer_mcp/services/narrative_pipeline.py:404-410,523-535; test: tests/test_narrative_review_d71.py::test_editor_cannot_swap_one_hard_violation_for_another; ::test_editor_that_breaks_the_contract_does_not_replace_the_draft; commit: d4d91a6
 
 #### GT-143 (lichess-063): Docs gate byl zelený, i když navigace ukazovala na starý CURRENT STATE handoff; strukturální count/hash nekontroluje sémantickou aktuálnost
-**Server:** lichess-analyzer | **Status:** Mitigated | **Typ:** Documentation — current state gate
+**Server:** lichess-analyzer | **Status:** Fixed | **Typ:** Documentation — current state gate
 
 **Symptom:** Po LLM narativním maratonu README, docs/00_DOCS_CONTRACT, docs/03 a lokální .ai_state.json odkazovaly na handoff 2026-12-21 / staré verze (bridge 0.4.3, 714 testů), přestože kód byl jinde; verify_docs_trimming.py PASS.
 **Root cause:** Dated CURRENT STATE artefakt a navigační odkazy nebyly jediný živý ukazatel; docs gate kontroloval count/hash/bytes/version-string, ale neaktuálnost current-state pointeru a neporovnával verze/testy s realitou. Lokální ignored .ai_state.json driftuje mimo git.
-**Fix:** Commit 6079d11: nový dated docs/SESSION_HANDOFF_2026-12-23.md jako jediný CURRENT STATE, SUPERSEDED banner starého handoffu, aktualizace README/00_DOCS_CONTRACT/03 a gate count 13->14; zapsaný refresh v CHANGELOG. Později byl handoff aktualizován inline (D66-D71), což zůstává rizikem dalšího driftu.
+**Fix:** Commit 6079d11: nový dated docs/SESSION_HANDOFF_2026-12-23.md jako jediný CURRENT STATE, SUPERSEDED banner starého handoffu, aktualizace README/00_DOCS_CONTRACT/03 a gate count 13->14; zapsaný refresh v CHANGELOG. Aktualizace (2026-12-27): verify_docs_trimming.py rozšířen o kontroly aktuálnosti CURRENT STATE pointeru, navigačních odkazů a SUPERSEDED bannerů (P127); starý handoff archivován (soft-delete + integrity snapshot count/bytes dle P84–P89), navigace opravena; riziko inline aktualizací tímto uzavřeno.
 **Pravidlo:** P127
-**Provenance:** source-read — commit: 6079d11; file: scripts/verify_docs_trimming.py:71-76; file: docs/SESSION_HANDOFF_2026-12-23.md:1-13; session_quote: 2026-12-23 audit artefaktů
+**Provenance:** source-read — commit: 6079d11; file: scripts/verify_docs_trimming.py:71-76; file: docs/SESSION_HANDOFF_2026-12-23.md:1-13; session_quote: 2026-12-23 audit artefaktů; update 2026-12-27 — summary (session_quote autora: archivace handoffu, oprava navigace, rozšíření verify_docs_trimming.py o P127 kontroly; retrieval GT-143/P127 vráceno před úpravou stale dokumentace)
 
 #### GT-144 (lichess-064): Kanonická dokumentace driftuje za runtime verzemi a appended sekce překračují docs budget
-**Server:** lichess-analyzer | **Status:** Documented | **Typ:** Documentation — version drift gap
+**Server:** lichess-analyzer | **Status:** Fixed | **Typ:** Documentation — version drift gap
 
 **Symptom:** Runtime po D71: prompt 3.2, fact pack 3.4, validátor 2.9, vector 0.4, deep facts 1.1. docs/05_LLM_NARRATIVE_COACHING.md:14 stále uvádí fact pack 3.3 / prompt 3.1 / validátor 2.8; docs/00_DOCS_CONTRACT.md:12,33 uvádí narrative_fact_vector v0.2. D71 přidal ~2.5 kB do docs a způsobil docs budget FAIL 324 556 B > 322 000 B; po zkrácení prošlo 321 712 B, ale číselný drift v horním souhrnu zůstal.
 **Root cause:** Verze a fakta jsou v kanonických docs duplikované na více místech (summary řádky, D71 sekce, docs/00 odkaz, starý handoff); při rychlých verzních bumpech se aktualizuje jen nejnovější sekce a staré summary zůstává. Docs budget gate je jen celkový byte limit, ne konzistence verzí.
-**Fix:** not_documented — D71 docs zkráceny pod budget (částečný zásah), číselný drift verzí zůstává; fix není uzavřen.
+**Fix:** (2026-12-27) Jeden autoritativní verzovaný snapshot v dated handoffu jako jediný CURRENT STATE; ostatní docs odkazují na něj místo kopírování verzí; verify_docs_trimming.py porovnává verze vybraných docs s runtime konstantami (P127/P128 kontroly). Částečný předchozí zásah (D71 docs zkráceny pod budget) zůstává jako mezikrok.
 **Pravidlo:** P128
-**Provenance:** summary — file: docs/05_LLM_NARRATIVE_COACHING.md:14,22,128,145-150; file: docs/00_DOCS_CONTRACT.md:12,33; file: src/lichess_analyzer_mcp/services/narrative_v2.py:43-45; src/lichess_analyzer_mcp/services/narrative_vector.py:44; src/lichess_analyzer_mcp/services/deep_facts.py:24; session_quote: verify_docs_trimming 2026-12-27: FAIL 324556 B; po trim 321712 B PASS; částečně: D71 docs zkráceny pod budget, číselný drift verzí zůstává; fix_status not_documented
+**Provenance:** summary — file: docs/05_LLM_NARRATIVE_COACHING.md:14,22,128,145-150; file: docs/00_DOCS_CONTRACT.md:12,33; file: src/lichess_analyzer_mcp/services/narrative_v2.py:43-45; src/lichess_analyzer_mcp/services/narrative_vector.py:44; src/lichess_analyzer_mcp/services/deep_facts.py:24; session_quote: verify_docs_trimming 2026-12-27: FAIL 324556 B; po trim 321712 B PASS; update 2026-12-27 — fix dokumentován dle session_quote autora (single-source snapshot + gate verzí, implementováno při úpravě stale dokumentace; retrieval GT-144/P128 vráceno před úpravou)
 
 #### GT-145 (lichess-065): Chybový detail a selhané pokusy se ztrácely mezi bridge a UI
 **Server:** lichess-analyzer | **Status:** Fixed | **Typ:** Diagnostics — LLM failure detail
@@ -2113,10 +2113,10 @@ Při zakládání nového MCP repozitáře:
 | Metrika | Hodnota |
 |---------|---------|
 | Celkem GT | **148** (GT-001..GT-145, mezery GT-082/GT-084 + GT-GCP-001..GT-GCP-005) |
-| Fixed (vč. „Fixed / Mitigated", „Fixed (policy)") | 104 |
+| Fixed (vč. „Fixed / Mitigated", „Fixed (policy)") | 106 |
 | Implemented | 7 |
-| Mitigated | 10 |
-| Documented | 24 |
+| Mitigated | 9 |
+| Documented | 23 |
 | Workaround | 2 |
 | Pending | 1 |
 | **Kontrolní součet** | **148** |
