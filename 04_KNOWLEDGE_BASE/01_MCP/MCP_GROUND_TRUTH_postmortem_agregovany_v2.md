@@ -1,6 +1,6 @@
 # MCP GROUND TRUTH — Agregovaná pitevní kniha
 
-**Datum:** 2026-11-04 | **Verze:** 24 (souborová generace v2; interní řada pokračuje z v1/v19)
+**Datum:** 2026-12-27 | **Verze:** 25 (souborová generace v2; interní řada pokračuje z v1/v19)
 **Účel:** Jediný zdroj pravdivých ponaučení z vývoje všech MCP serverů v portfoliu. Nahrazuje: linkedin_mcp_pitevni_kniha_v1.md, mcp_jobs_pitevni_kniha_v1.md, sdilena_pitevni_kniha_mcp.md, MCP_komplexni_analyza_a_strategie_v1.md (pouze postmortem části), pitevni_kniha_mcp_v1.md (cnc-tools).
 **Rozsah:** linkedin-mcp-custom, MCP-Jobs, mcp-local-server (cnc-tools), lichess-analyzer-mcp, GCP infrastructure (pitevni_kniha_v8), TEMP_KULTURA_DB (refresh_dashboards pipeline), Zakazky2026/hostice-vodochody (driveway HTML v4), cad2llm (SketchUp exporter + gate pipeline)
 **Určení:** Výukový materiál pro deva, instrukce pro LLM, ground truth pro rozhodování
@@ -9,6 +9,7 @@
 **Update v22:** Přidány GT-107, GT-108 (server `kultura-db`: runner exit-code kontrakt + ASCII-only `.ps1` invariant) + pravidla P98, P99; nová §3.8, §5 rozšířena na 84 checkpointů (sekce W), §7 na 69 položek (2026-09-25). Téhož dne nasazen fix (commit `2a84a69`) → obě entries převedeny z Documented na **Fixed**; současně statistická tabulka §8 srovnána s obsahem katalogu (dříve `Documented 18`/`Workaround 3` vs skutečných 17/2 a nezapočtené varianty „Fixed / Mitigated" a „Fixed (policy)" → nyní 79/6/6/17/2/1 = 111) a drift GT-062 v JSONL (implemented → documented) opraven ve prospěch docu.
 **Update v23:** Přidány GT-109..GT-111 (nový server `hostice-vodochody`, alias řada `zakazky-00N`: JScript/cscript test kontrakt, cross-language parity fixture, stale předpověď ve statickém HTML) + pravidla P100–P102; nová §3.9, §4 titulek P1–P102, §5 rozšířena na 87 checkpointů (sekce X), §7 na 72 položek, statistiky 114 (82/6/6/17/2/1); sync zrcadel `mcp-retrieval` + `ML_Ops_edukace` (gt_full.jsonl, gt_rules.json, gt_meta.json, gt_schema.json, gt_catalog_full_render.md), `gt_schema.json` enum serverů opraven (doplň `kultura-db` — drift od v22 + nový `hostice-vodochody`); header/footer verze 23 konzistentní (2026-10-09).
 **Update v24:** Přidány GT-112..GT-118 (nový server `cad2llm`, alias řada `cad2llm-00N`: idempotentní patch, exportní kontrakt, identita vs. cesta, persist boundary, kontejner vs. mesh, učení slovníku, role → system) + pravidla P103–P109; nová §3.10, §4 titulek P1–P109, §5 rozšířena na 94 checkpointů (sekce Y), §7 na 79 položek, statistiky 121 (86/6/9/17/2/1); sync zrcadel `mcp-retrieval` + `ML_Ops_edukace` (gt_full.jsonl, gt_rules.json, gt_meta.json, gt_schema.json — enum serverů doplněn o `cad2llm` — gt_catalog_full_render.md); header/footer verze 24 konzistentní (2026-11-04).
+**Update v25:** Přidány GT-119..GT-145 (server `lichess-analyzer`, harvest 2026-12-27 ze tří reportů; 27 entries = 21 source-read + 6 summary open gapů; A24 defer, A13 reject, A27 lokální poznámka) + pravidla P110–P128 (19 nových) a rozšíření P13, P19, P31, P42, P44, P58, P106; nová §3.11, §4 titulek P1–P128, §5 rozšířena na 113 checkpointů (sekce Z), §7 na 98 položek, statistiky 148 (104/7/10/24/2/1); screening 58 nových CZ+EN dotazů proti v24; sync zrcadel `mcp-retrieval` + `ML_Ops_edukace` (gt_full.jsonl, gt_rules.json, gt_meta.json, gt_catalog_full_render.md, kanonický dokument); header/footer verze 25 konzistentní (2026-12-27).
 **Skill:** Před editací loadni `skill({name: "kb-workflow"})` → sekce Postmortem Workflow obsahuje pravidla pro konzistentní zápis GT/P a prevenci konfabulace.
 
 ---
@@ -35,9 +36,9 @@ Vyřešené rozpory statusů při agregaci: Entry 016 (Fixed), Entry 020 (Fixed)
 
 ## 3. Katalog chyb
 
-121 záznamů: GT-001..GT-118 + GT-GCP-001..005. V závorce původní ID ze zdrojového artefaktu.
+148 záznamů: GT-001..GT-145 (mezery GT-082/GT-084) + GT-GCP-001..005. V závorce původní ID ze zdrojového artefaktu.
 
-**Číslování a rezervace:** GT-082 a GT-084 nebyly přiděleny (mezera vznikla ve v10); P78/P79 neexistují; P84–P89 jsou rezervovány epistemické řadě (Gate protokol destruktivních operací). Sekce katalogu čísluje 3.1–3.3 a 3.5–3.9 (mezera 3.4 historická, zachována kvůli externím referencím).
+**Číslování a rezervace:** GT-082 a GT-084 nebyly přiděleny (mezera vznikla ve v10); P78/P79 neexistují; P84–P89 jsou rezervovány epistemické řadě (Gate protokol destruktivních operací). Sekce katalogu čísluje 3.1–3.3 a 3.5–3.11 (mezera 3.4 historická, zachována kvůli externím referencím).
 
 **Formát záznamu:** Symptom → Root cause → Fix → Pravidlo (ukazatel; kanonický text pravidla viz §4) → Provenance.
 
@@ -1076,9 +1077,256 @@ echo "$USER ALL=(root) NOPASSWD: /sbin/shutdown" > /etc/sudoers.d/shutdown
 **Pravidlo:** P109
 **Provenance:** source-read `cad2llm/tools/pipeline/gate.py:634–635` (`kind=="reference"` → `system="reference"`), `vocab.roles.space_boundary.system="space"`, `registry.tag_map.space_boundary.system="reference"` · měření: po zápisu 1 op je patch 0
 
+### 3.11 lichess-analyzer-mcp — Narrative & accuracy harvest (2026-12-27)
+
+Řada GT-119..GT-145 (nepřekrývá se s GT-001..GT-118 ani s GT-GCP-001..005). Přidána 2026-12-27 ze tří harvest reportů (S1 `lichess_session`, S2 `accuracy_motifs`, S3 `narrative_d65_d71`): 46 kandidátů / 24 rejected pool → 29 principových clusterů A01–A29; po schválení autorem 27 entries (21 source-read + 6 summary open gapů A08/A20/A21/A22/A23/A28b), A24 defer, A13 reject, A27 lokální poznámka. Screening: 58 nových CZ+EN dotazů (2 na cluster, top_k=5) proti katalogu v24. Aliases: `lichess-039..065`.
+
+#### GT-119 (lichess-039): Reasoning model vyčerpá max_tokens na reasoning: HTTP 200 s prázdným content / finish_reason=length
+**Server:** lichess-analyzer | **Status:** Fixed | **Typ:** LLM — reasoning token budget
+
+**Symptom:** OpenCode Go deepseek-v4.1-flash (1214) při výchozím LLM_MAX_TOKENS=5000 vracel u části narací prázdný obsah nebo finish_reason=length; pipeline spadla na deterministický fallback. Při deep jednom pokusu 4 LLM volání / ~148 s. Po zvýšení na 12000 a delším deadline bylo 6/6 narací skutečný LLM výstup.
+**Root cause:** Reasoning tokeny se odečítají ze stejného completion budgetu jako viditelná odpověď. 5000 tokenů a krátký deadline nestačily na reasoning + český report; kód správně odmítá finish_reason=length i prázdný content, ale výchozí budget byl poddimenzovaný pro reasoning model.
+**Fix:** LLM_MAX_TOKENS default 12000 (D69 SC-1); ponechat explicitní reject finish_reason=length a prázdného content; logovat reasoning_tokens; pro dlouhé one-off evaluace použít vyšší deadline. Live D69/D70/D71 6/6 OK; D71 fCC deep po úpravě promptu 34,3 s. Doplnění z S3-C2: prompt 3.2 uvolněno z příliš rigidního pravidla (max 1 tah + 1 číslo na větu) na krátké přehledné věty; D71 live 6/6 OK, fCC deep 34.3 s.
+**Pravidlo:** P31
+**Provenance:** source-read — file: src/lichess_analyzer_mcp/services/llm_client.py:115-119,310-312,335-347; test: tests/test_llm_pipeline_fix.py:106,315; commit: 9ab9cf6; session_quote: 2026-12-26 one-off eval + D71 live verification
+
+#### GT-120 (lichess-040): Narrative cache identity se nikdy neshodovala: provenance label, |hist a deep hash ve třech výpočtech
+**Server:** lichess-analyzer | **Status:** Fixed | **Typ:** Cache — identity canonical key
+
+**Symptom:** Generování narace uspělo, ale po reloadu GET vrátil not_generated; další klik zaplatil nové LLM volání. DB před opravou: od promptu 2.5/2.6 nula compact narací, jen 3 deep.
+**Root cause:** Bridge expected identity a coach produced identity se počítaly různě: engine_policy v DB d14n150k_hash_unknown_cache vs report d14n150k_h128_live; deep profile chyběl |hist=1; deep input_facts_hash z deep faktů vs reportový vektor; depth>=16 analysis_run_id fast vs report deep.
+**Fix:** Jeden kanonický narrative_engine_policy_key (d14n150k bez provenance), narrative_profile_cache_key s |hist, deep neporovnává input_facts_hash, analysis_run_id bere report run_id a přijímá fast/deep; sdílené funkce v bridge i coaching_single_game; testy roundtrip identity.
+**Pravidlo:** P106
+**Provenance:** source-read — file: CHANGELOG.md:56-64; file: src/lichess_analyzer_mcp/services/narrative_pipeline.py:243-271; file: scripts/bridge.py:317-319,378-430,560-576; test: tests/test_bridge.py:1581-1620
+
+#### GT-121 (lichess-041): Renderer, validátor a claim audit nemají jeden slovník: prev_move chybí ve whitelistu, fact pack posílá validátorem odmítané tokeny
+**Server:** lichess-analyzer | **Status:** Fixed | **Typ:** Contract — allowed vocabulary
+
+**Symptom:** D67: claim audit hlásil falešné claim_move u číslovaných prev_move (10... Qxe4, 11... Be7), spustil druhá LLM volání (compact 84,8 s / 12 247 out tokenů, deep 181,2 s). D71: fact pack obsahoval Flagované/Hypotetická/uppercase výsledek a 'most errors', které validátor odmítá.
+**Root cause:** Whitelist claim auditu obsahoval move_label a best_move_san, ale ne číslovaný prev_move_label; renderer a validátor měly oddělené sady povolených tokenů. Dva různé seznamy slovní zásoby pro stejný kontrakt.
+**Fix:** D67: turning.<ply>.prev_move_label + render fallback v narrative_claims. D71: fact pack cleanup a test pack_contains_no_tokens_the_validator_rejects; společný kontrakt povolených tokenů pro renderer/validátor/claim audit.
+**Pravidlo:** P44
+**Provenance:** source-read — file: CHANGELOG.md:70,14-16; file: src/lichess_analyzer_mcp/services/narrative_claims.py:81-110; file: src/lichess_analyzer_mcp/services/narrative_vector.py:1097; test: tests/test_narrative_review_d71.py:60
+
+#### GT-122 (lichess-042): Outcome guard propustil obrácený výsledek v přirozeném slovosledu a zaměnil materiál za výsledek partie
+**Server:** lichess-analyzer | **Status:** Fixed | **Typ:** Validation — outcome gate
+
+**Symptom:** D71: 'Partii jsi prohrál.' při výsledku výhry prošlo; 'vyhrál jsi věž' bylo interpretováno jako výsledek partie. D70 fCC tvrzený result_perspective_mismatch byl naopak false positive (0-1, black = výhra).
+**Root cause:** Outcome regexy pokrývaly jen omezené tvary a slovosled; filler/slovosled 'partii jsi prohrál' nebyl v _OUTCOME_LOSS_RE; výraz 'vyhrál jsi věž' nebyl odlišen od materiálového objektu. Chyběly negativní testy přirozené češtiny.
+**Fix:** D71 rozšířené regex vzory s _FILLER a _NOT_MATERIAL negativním lookaheadem pro materiál; testy inverted word order i 'vyhrál jsi věž'; D70 fCC falešný nález ověřen player_outcome(0-1, black)==win a pokryt regresním testem.
+**Pravidlo:** P110
+**Provenance:** source-read — file: src/lichess_analyzer_mcp/services/narrative_v2.py:895-953; test: tests/test_narrative_review_d71.py:43-52; file: CHANGELOG.md:13,26
+
+#### GT-123 (lichess-043): Raw ACPL s matovým outlierem řídil Nejpevnější fázi a phase fakt; capped hodnoty nebyly použity pro ranking
+**Server:** lichess-analyzer | **Status:** Fixed | **Typ:** Metrics — capped ACPL ranking
+
+**Symptom:** kCOR9miT endgame raw 1399,4 vs capped 114,0; fCC raw endgame 1802 -> capped 7,2, what_worked označil opening místo endgame. Fact pack dříve tiskl raw 2589,4 v Profilu fází.
+**Root cause:** Kvalitativní ranking a rendered phase fakta vycházely z raw ACPL; capped phase hodnoty se používaly jen pro některé zobrazení. Matový outlier přebil minimum a určil špatnou nejsilnější fázi.
+**Fix:** D66 renderer phase_profile.acpl_capped při rozdílu od raw; D70 best_phase_key(phase_stats, phases_capped) pro what_worked i coaching_single_game; raw zůstává pouze v auditním vektoru. Testy capped fáze a tie-break.
+**Pravidlo:** P111
+**Provenance:** source-read — file: src/lichess_analyzer_mcp/services/narrative_vector.py:938-969,1565-1583,1644; file: src/lichess_analyzer_mcp/tools/coaching_single_game.py:974,1075,1153; test: tests/test_narrative_vector.py:560-574; file: CHANGELOG.md:26,81,85
+
+#### GT-124 (lichess-044): Transient timeout providera zablokoval další explicitně zvolený pokus na 60 s (soft negative cache)
+**Server:** lichess-analyzer | **Status:** Fixed | **Typ:** Resilience — negative cache
+
+**Symptom:** D69 live: timeout v compact retry zablokoval deep na 60 s (negative_cache); pipeline spadla na deterministický fallback, i když šel explicitně zvolený provider.
+**Root cause:** provider_health ukládal transient timeout pod stejnou SOFT_TTL_S=60 s jako běžná selhání; should_attempt nerozlišoval soft vs hard a explicitní provider se soft guardem neprošel.
+**Fix:** SOFT_TTL_S 60->15; is_soft_blocked; explicitně vybraný provider soft guard obchází, hard 4xx/402/410 TTL zůstávají; testy test_provider_health/tests/test_bridge.
+**Pravidlo:** P42
+**Provenance:** source-read — file: src/lichess_analyzer_mcp/services/provider_health.py:13-18,51-61,64-84; file: CHANGELOG.md:39; test: tests/test_provider_health.py
+
+#### GT-125 (lichess-045): Cold-cache partie v fast režimu skončí partial (necachuje se), pak narrative znovu spouští engine bez LLM budgetu
+**Server:** lichess-analyzer | **Status:** Fixed | **Typ:** Cache — cold-cache budget
+
+**Symptom:** D69 SC-2: l0jWCLVt (110 půltahů) v --mode fast engine 40 s partial (neuloží se do cache), následná narace znovu 40–57 s engine a bez LLM budgetu; bridge timeout.
+**Root cause:** Partial analysis s unanalyzed_plies se záměrně necachuje; fast deadline je pro dlouhou hru nedostatečný. Bridge narrative subprocess používal fast budget / krátký timeout, takže se drahý engine běh opakoval.
+**Fix:** Bridge narrative subprocess vždy --mode deep (120 s/85 s engine) a timeout 150 s pro compact/deep; kompletní analýza se zacachuje; testy bridge timeout/deep mode.
+**Pravidlo:** P112
+**Provenance:** source-read — file: src/lichess_analyzer_mcp/services/game_analyzer.py:381-394; file: scripts/bridge.py:73-78,849-850,1281-1284; file: CHANGELOG.md:38
+
+#### GT-126 (lichess-046): PV probe pro mistake/blunder se dostane do pv_played, ale tactical_motifs.allowed zůstává unavailable (raw move předán evaluatoru)
+**Server:** lichess-analyzer | **Status:** Documented | **Typ:** Tactical motifs — enriched evidence gap
+
+**Symptom:** vasfTlL9: všech 10 flagovaných tahů mělo played_rank null, pv_played prázdné a tactical_motifs.allowed unavailable (no_engine_line_for_played). Deep probe přitom umí doplnit pv_played (D63) jen do flag/deep facts.
+**Root cause:** _flagged_moves doplní played_pv z probed_played_pv do výstupního flagu, ale tactical_motifs_for_move(m) volá na původní raw move; tactical_motifs._engine_reply čte původní engine_lines bez probe a vrací no_engine_line_for_played.
+**Fix:** not_documented — otevřená mezera; fix není implementován.
+**Pravidlo:** P113
+**Provenance:** summary — file: src/lichess_analyzer_mcp/tools/coaching_single_game.py:208-211,279; file: src/lichess_analyzer_mcp/services/tactical_motifs.py:735-755,815; file: src/lichess_analyzer_mcp/services/pv_recovery.py:40-46; session_quote: 2026-12-26 audit analýza + data/reports/single_game_vasfTlL9_20261225_204404.json; fix není implementován (fix_status not_documented)
+
+#### GT-127 (lichess-047): Taktický predikát nahlásil hrozbu, protože netestoval okamžitou obranu útočníka (SEE)
+**Server:** lichess-analyzer | **Status:** Fixed | **Typ:** Tactical motifs — defender recapture
+
+**Symptom:** M5CINItO 13...Nxf2: hanging_piece_v2 / discovered_attack_v2 oznámily motiv, ale White měl legální Kxf2 s SEE +3; falešný pozitiv se dostal do gold fixture i do narrative faktů.
+**Root cause:** Predikát ověřoval jen zisk na cíli (SEE > 0), ale ne to, zda soupeř na tahu může útočníka okamžitě vzít/obránit s SEE >= 0.
+**Fix:** D66 / KB 1.1: hanging_piece_v2 a discovered_attack_v2 vyžadují, aby soupeř nemohl útočníka získat (_opponent_can_win_attacker); M5CINItO přidán jako negativní fixture, přidán pozitivní případ bráněného střelce.
+**Pravidlo:** P114
+**Provenance:** source-read — commit: d3fb1ce; file: CHANGELOG.md:80; file: src/lichess_analyzer_mcp/services/tactical_motifs.py:513,596-655; file: config/tactical_motifs.json:74,116; test: tests/test_tactical_motifs.py:290-294; file: docs/AUDIT_INTEGRATION_2026-11-13.md:684-686
+
+#### GT-128 (lichess-048): Evaluace token savey měřila compact 3.0 JSON, ale LLM dostává renderovaný fact pack + system prompt
+**Server:** lichess-analyzer | **Status:** Documented | **Typ:** Evaluation — actual prompt baseline
+
+**Symptom:** Advisory audit navrhl llm_slim_payload s 70% úsporou proti compact 3.0 JSON (5943 znaků / ~1486 tokenů). Skutečný compact prompt je system prompt 3048 znaků + user 1829 znaků (fact pack 1728 znaků), celkem ~4,7k znaků; cílový slim 1760 znaků by nebyl úspora proti base fact packu 1566 znaků.
+**Root cause:** Audit ztotožnil veřejný compact JSON report s vstupem do LLM. Pipeline ale skládá prompt přes build_prompt_v2(render_fact_pack_v2(narrative_vector)); compact 3.0 JSON se do LLM neposílá.
+**Fix:** Evaluační baseline brát z actual serialized messages (system+user), ne z veřejného výstupního kontraktu; měřit fact pack zvlášť. Před zavedením projection porovnat skutečný prompt, ne compact JSON.
+**Pravidlo:** P115
+**Provenance:** source-read — file: src/lichess_analyzer_mcp/tools/coaching_single_game.py:1033,1106,1189-1197; file: src/lichess_analyzer_mcp/services/narrative_vector.py:1756; file: docs/05_LLM_NARRATIVE_COACHING.md:20; session_quote: capture narrative_handoff_vasfTlL9_2026-12-26.json + data/reports/single_game_vasfTlL9_20261225_204404.json
+
+#### GT-129 (lichess-049): Extension service worker: analyze handler četl nedefinované message.force, celá analýza padala na ReferenceError
+**Server:** lichess-analyzer | **Status:** Fixed | **Typ:** Extension — JS handler scope
+
+**Symptom:** Automatické JSON reporty, ruční analýza i reanalýza na vyšší hloubku padaly s 'Chyba: message is not defined'.
+**Root cause:** Handler byl async function analyze({gameId,color,llm,side,depth}) bez parametru message, ale po přidání force se do něj vložil if (message.force) payload.force = true. Destrukturalizovaný handler nemá message v scope.
+**Fix:** Přidat force do destrukturalizace ({..., force}) a použít if (force); statický regresní test test_analyze_handler_uses_destructured_force_not_message; commit 9885148, extension 0.4.7.
+**Pravidlo:** P116
+**Provenance:** source-read — file: extension/background.js:175,183; test: tests/test_extension_background.py:30-33; commit: 9885148
+
+#### GT-130 (lichess-050): Per-position JSON selhal na chess.Move v PV; chyběla UCI projekce na serializační hranici
+**Server:** lichess-analyzer | **Status:** Fixed | **Typ:** Serialization — JSON boundary
+
+**Symptom:** scripts/analyze_position.py při json.dumps vrátil TypeError: Object of type Move is not JSON serializable (smoke test Stockfish d8).
+**Root cause:** engine_client.analyze_position_ex vrací v line['pv'] objekty chess.Move; skript je vložil přímo do JSON payloadu bez převodu na UCI string.
+**Fix:** pv_uci = [item.uci() if hasattr(item,'uci') else str(item) for item in raw_pv]; přidán regresní test s FakeMove; smoke test reálného Stockfishu prošel; commit 9f86350.
+**Pravidlo:** P117
+**Provenance:** source-read — file: scripts/analyze_position.py:48; test: tests/test_analyze_position.py:61-77; commit: 9f86350
+
+#### GT-131 (lichess-051): Lineární accuracy 94,5 % za prohranou partii: kalibrovaná přesnost musí být sekundární metrika, ne dominantní verdikt
+**Server:** lichess-analyzer | **Status:** Fixed | **Typ:** Metrics — accuracy calibration
+
+**Symptom:** Audit mzIxzQ0q: prohraná 0-1 jako White, 24 měřených tahů, 7 chybových tahů (6 inaccuracies + 1 mistake, 1 decisive), ACPL 36,4; staré interní lineární accuracy 94,5 %, kalibrovaná Lichess-style 87,5 %. Přesnost byla dominantní hodnota karty/Toastu, přestože kvalita tahů byla 70,8 % (17/24) a report měl 7 chyb.
+**Root cause:** Interní lineární průměr max(0, 100 - 0,15*cp_loss) je low-SNR a u prohrané partie zůstává vysoký; i kalibrovaná per-move accuracy je průměrem přes tahy, takže nesmí být jediným celkovým verdiktem. Prezentace stavěla přesnost jako hlavní číslo bez kvality tahů a počtu chyb.
+**Fix:** D64: services/accuracy.py přináší lichess_winprob_exp (win% logistic clamp ±1000, exp move accuracy, volatility-weighted mean + harmonic mean); accuracy_method v datech; accuracy_capped/phase stats kalibrované; UI karta staví primárně kvalitu tahů (70,8 %) a přesnost přesouvá do meta řádku s tooltipem metody; deterministický report přidává kvalitní tahy; bridge/extension 0.8.0.
+**Pravidlo:** P118
+**Provenance:** source-read — commit: cdba40e; file: CHANGELOG.md:98-110; file: src/lichess_analyzer_mcp/services/accuracy.py:27-66; file: extension/card.js:82-159,200; test: tests/test_accuracy.py
+
+#### GT-132 (lichess-052): Legacy cache nese derived accuracy staré metody: přepočet z uložených evalů při čtení, bez invalidace cache a engine callu
+**Server:** lichess-analyzer | **Status:** Fixed | **Typ:** Cache — derived accuracy method
+
+**Symptom:** Cache snapshot 2026-12-25: 1 359 souborů, 1 074 game-color analýz, 29 793 měřených tahů; 1 050 řádků mělo accuracy_method internal_cp_linear, jen 6 lichess_winprob_exp, 18 bez metody. Staré derived accuracy byly nesrovnatelné s novou metodou.
+**Root cause:** Derived accuracy byl persistovaný v cache bez metodické identity; změna formule by buď nechala staré hodnoty, nebo vyžadovala mazání cache / nový engine běh, přestože surová eval data jsou v cache dostupná.
+**Fix:** D64: accuracy_method v datech; GameAnalysis.from_dict při internal_cp_linear přepočte accuracy z uložených eval_before/eval_after bez engine callu a cache soubor nemění; coaching_single_game přepočítá accuracy, segment/chess/board_phase_stats z metric moves; legacy internal_linear_accuracy zůstává jen diagnostická.
+**Pravidlo:** P58
+**Provenance:** source-read — commit: cdba40e; file: CHANGELOG.md:104-106; file: src/lichess_analyzer_mcp/models/game.py:344-381; file: src/lichess_analyzer_mcp/services/accuracy.py:150-160; file: src/lichess_analyzer_mcp/tools/coaching_single_game.py:860-875; command: python -X utf8 C:\Users\PC\AppData\Local\Temp\opencode\research_motifs.py (snapshot 2026-12-25)
+
+#### GT-133 (lichess-053): Deterministický report nesmí tvrdit „Bez blunderů“ jako strengths, když existuje decisive flag pod cp-loss prahem
+**Server:** lichess-analyzer | **Status:** Fixed | **Typ:** Report — severity signals
+
+**Symptom:** mzIxzQ0q měl 0 cp-blunderu (cp_loss < 300), ale 1 decisive chybu (13.Ne2 75cp, equal_to_losing); starý report řekl „Žádný blunder“ / „Bez blunderů“ jako strengths. Po D64 report uvádí „Rozhodující chyba“ a strength „Bez blunderů“ vypne při decisive flagu.
+**Root cause:** Pozitivní tvrzení bylo odvozeno jen z jednoho prahu (blunder_count == 0 podle cp_loss), zatímco hráč měl samostatný decisive/game_impact signál. Dva severity pohledy nebyly konzultovány společně.
+**Fix:** D64: _report_decisive_flags z game_impact/decisive/momentum/cp_loss/wp_loss; strengths podmíněné blunder_count == 0 AND not decisive_flags; Priority Issues vypisují rozhodující chybu; test bez decisive nesmí tvrdit bez blunderů.
+**Pravidlo:** P119
+**Provenance:** source-read — file: src/lichess_analyzer_mcp/services/ide_fallback.py:302,383,402-421,489; file: CHANGELOG.md:107; commit: cdba40e; test: tests/test_structured_report.py::test_structured_report_decisive_flag_without_blunder_is_not_praised
+
+#### GT-134 (lichess-054): Gambit Repertoire KB potlačuje book tah jen přes deterministickou prefix shodu a odděluje doménový kontext od detektoru
+**Server:** lichess-analyzer | **Status:** Fixed | **Typ:** Domain KB — gambit suppression
+
+**Symptom:** 5yLwkQat: 2.f4 v gambitové linií bylo klasifikováno jako inaccuracy; po napojení Gambit KB je book ply vyřazen z flagů a metrik, opening ACPL 19,3 -> 9,7, celkové ACPL 21,0. Bez KB by knihový záměr zůstal falešný opening error.
+**Root cause:** Obecný engine detektor nezná záměr zahájení; bez doménové knihy nelze odlišit úmyslnou oběť gambitu od chybného tahu. Zároveň KB nesmí sloužit jako omluva jiných chyb nebo měnit detektor.
+**Fix:** D61: config/gambit_repertoire.json (11 gambitů) + services/gambit_matcher.py: přesná UCI prefix shoda na straně hráče, konzervativní ECO fallback jen do 6 půltahů a správného gambit_ply; malformed vstupy ignorovány. Matched gambit_ply se vyřadí z aktivních flagů/ACPL/accuracy/quality/patterns; detailed nese plný audit repertoire_book_moves (suppression_reason, book_by_repertoire), compact lean game.repertoire_match; narrative fakta jen jako kontext.
+**Pravidlo:** P120
+**Provenance:** source-read — commit: 6cf84cb; file: CHANGELOG.md:118; file: config/gambit_repertoire.json:4; file: src/lichess_analyzer_mcp/services/gambit_matcher.py:1-10,129-187; file: src/lichess_analyzer_mcp/tools/coaching_single_game.py:807-842; test: tests/test_gambit_matcher.py; tests/test_gambit_coaching.py
+
+#### GT-135 (lichess-055): Katalog motivů není detektor: MOTIF_CS měl 6 nikdy nevydaných labelů a 2 vydané typy bez labelu; nová sémantika patří do separátního namespace
+**Server:** lichess-analyzer | **Status:** Implemented | **Typ:** Vocabulary — motif namespace
+
+**Symptom:** Před D65: _detect_tactical_motif vydával jen 5 strukturálních tagů (capture, check, high_value_capture, discovered_check_capture, promotion); MOTIF_CS deklaroval fork/pin/skewer/hanging_piece/back_rank/discovered_attack, které žádný detektor nevydal; discovered_check_capture (152 flagged tahů) a promotion (6) neměly český label. motif_type zároveň čtou pattern predikáty T/U/V.
+**Root cause:** Slovník/taxonomie byla zaměněna s detektorem a existující pole motif_type mělo jiný význam (tactical-shaped move). Přidání skutečných motivů do téhož pole by změnilo podmínky patternů T/U/V, proto bylo nutné oddělit vrstvy.
+**Fix:** D65: config/tactical_motifs.json = verzovaná metadata (schema tactical_motifs, kb_version 1.0, rodiny, predicate_id, witness_required, tiers); services/tactical_motifs.py = čistě deterministické predikáty + SEE + witness, role executed/missed/allowed; výsledek v aditivním poli tactical_motifs jen v detailed/deep, motif_type/is_tactical_motif beze změny, compact beze změny. MOTIF_CS label gap byl vědomě odložen (vyžaduje fact pack verzi).
+**Pravidlo:** P121
+**Provenance:** source-read — commit: 0a359e4; file: CHANGELOG.md:87-96; file: src/lichess_analyzer_mcp/services/narrative_v2.py:51-61; file: src/lichess_analyzer_mcp/services/game_analyzer.py:432-462; file: src/lichess_analyzer_mcp/services/pattern_detector.py:632-684,903-914; file: src/lichess_analyzer_mcp/services/tactical_motifs.py:1-10,73-129; config/tactical_motifs.json:5; file: docs/AUDIT_INTEGRATION_2026-11-13.md:553-566
+
+#### GT-136 (lichess-056): Async /jobs nevyřešil interní stage budget: fast 75 s / LLM 25 s / půlení draft-editoru
+**Server:** lichess-analyzer | **Status:** Fixed | **Typ:** LLM — stage budget
+
+**Symptom:** Přesun compact i deep na /jobs odstranil MV3 fetch limit, ale deep stále padal na timeouty: LLM budget byl omezen na 25 s, deep subprocess běžel --mode fast s deadline 75 s, draft měl jen polovinu zbývajícího času a retry byl capován na llm_timeout/2. fCC deep potřeboval ~60 s draft + ~60 s editor/retry.
+**Root cause:** Async submit+poll byl aplikován na transport, ale interní coaching budget a rozdělení mezi fáze zůstaly dimenzované pro původní krátký sync call; retry dostával jen zlomek a editor cap 60 s byl pod měřenou latencí reasoning modelu.
+**Fix:** LLM budget = deadline - elapsed - reserve; retry čerpá celý zbývající retry_budget; deep draft 60 % času; narativní job vždy --mode deep (150 s total, 85 s engine), bridge timeout 180 s, editor cap 90 s. Testy timeoutů v test_bridge.
+**Pravidlo:** P13
+**Provenance:** source-read — file: src/lichess_analyzer_mcp/tools/coaching_single_game.py:1206-1220,1286-1302; file: src/lichess_analyzer_mcp/services/narrative_pipeline.py:430-445,500-535; file: scripts/bridge.py:72-75,816-830; file: src/lichess_analyzer_mcp/config/depth.py:40-55; commit: 9ab9cf6, d4d91a6
+
+#### GT-137 (lichess-057): Neznámý výsledek partie (*) neblokuje tvrzení o výhře/prohře/remíze
+**Server:** lichess-analyzer | **Status:** Documented | **Typ:** Validation — unknown outcome gap
+
+**Symptom:** Pro result='*' nebo chybějící výsledek vrátí validate_outcome_claim('Partii jsi vyhrál.', '*', 'white') prázdný list; audit_narrative_claims označí outcome jen jako unverifiable a claim_violations() nevrátí nic. Confident outcome statement tak může projít jako publikovatelný text.
+**Root cause:** validate_outcome_claim se při player_outcome == unknown rovnou vrací []; critical_claim_claims bere jen status contradicted, ne unverifiable. Neexistuje oddělení hmotného tvrzení od výsledkového při neznámém zdroji.
+**Fix:** not_documented — otevřená mezera; fix není implementován.
+**Pravidlo:** P122
+**Provenance:** summary — file: src/lichess_analyzer_mcp/services/narrative_v2.py:933-960; file: src/lichess_analyzer_mcp/services/narrative_claims.py:253-256,437-466; session_quote: offline probe 2026-12-27: validate_outcome_claim('Partii jsi vyhrál.','*','white') == []; audit claim_violations == [] se statusem unverifiable; file: C:/Users/PC/Downloads/chess/BROWSER_EXTENSION_NARRATIVE_JSON_AUDIT_GUARDRAILS_2026-12-26.md (P2 Unknown game result); fix není implementován (fix_status not_documented)
+
+#### GT-138 (lichess-058): Invalidní narace s format_valid=false může uniknout přes report-file fallback
+**Server:** lichess-analyzer | **Status:** Documented | **Typ:** Validation — publication fallback gap
+
+**Symptom:** Analýza s llm=true může uložit report s llm.format_valid=false a hard violations; generate_narrative takový výsledek odmítá, ale find_narrative() kontrola jen identity a vrátí report z reports_dir jako cached narrative. UI pak může zobrazit nepublikovatelný text jako rozbor.
+**Root cause:** Chybí jedna sdílená publication predicate; build_response nechává report v JSON i při hard violations a find_narrative nečte format_valid/hard violations z llm. Dva publikační standardy pro stejný kontrakt.
+**Fix:** not_documented — otevřená mezera; fix není implementován.
+**Pravidlo:** P123
+**Provenance:** summary — file: scripts/bridge.py:665-727; file: scripts/bridge.py:923-928; file: src/lichess_analyzer_mcp/tools/coaching_single_game.py:1254-1273,1512-1535; file: C:/Users/PC/Downloads/chess/BROWSER_EXTENSION_NARRATIVE_JSON_AUDIT_GUARDRAILS_2026-12-26.md (P1 invalid report fallback); fix není implementován (fix_status not_documented)
+
+#### GT-139 (lichess-059): Deep cache identita neobsahuje aktuální deep facts/history snapshot
+**Server:** lichess-analyzer | **Status:** Documented | **Typ:** Cache — deep facts identity gap
+
+**Symptom:** Změna lokální historie nebo deep fact produkce nezpůsobí cache miss pro deep naraci: stored input_facts_hash existuje, ale expected identity ho pro deep vůbec neobsahuje. report run_id/prompt/fact pack zůstávají stejné, takže uživatel může vidět starou historii/deep snapshot.
+**Root cause:** _expected_narrative_identity se pro narrative_depth == deep záměrně vyhýbá input_facts_hash (protože reportový kompaktní vektor deep facts neobsahuje), a _contract_source_hash neobsahuje deep_facts.py ani aktuální history snapshot. Identita tedy neprokazuje shodu obsahu deep faktů.
+**Fix:** not_documented — otevřená mezera; fix není implementován.
+**Pravidlo:** P58
+**Provenance:** summary — file: scripts/bridge.py:550-577; file: scripts/analytics_db.py:633-647; file: src/lichess_analyzer_mcp/services/narrative_v2.py:507-530; test: tests/test_bridge.py::test_deep_identity_roundtrips_with_history_profile_and_cached_label:1620; file: C:/Users/PC/Downloads/chess/BROWSER_EXTENSION_NARRATIVE_JSON_AUDIT_GUARDRAILS_2026-12-26.md (P1 deep cache freshness); fix není implementován (fix_status not_documented)
+
+#### GT-140 (lichess-060): Motif ownership a kauzální mechanismus nejsou claim-auditované
+**Server:** lichess-analyzer | **Status:** Documented | **Typ:** Validation — motif claim audit gap
+
+**Symptom:** Narace může správně citovat podložený tah a motiv, ale přiřadit ho špatnému hráči/roli (executed vs missed vs allowed) nebo z hrozby udělat vynucený zisk; narrative_claims žádný takový claim typ nemá, takže takový text může projít.
+**Root cause:** Claim audit pokrývá outcome, phase distribution, move/best_move, number; role-aware vazba actor/role/move_ref/motif/target/assertion_strength chybí. Motivy jsou chráněné jen promptem a rendererem, ne strukturálním auditem.
+**Fix:** not_documented — otevřená mezera; fix není implementován.
+**Pravidlo:** P124
+**Provenance:** summary — file: src/lichess_analyzer_mcp/services/narrative_claims.py:437-466; file: src/lichess_analyzer_mcp/services/narrative_vector.py:426-640; file: C:/Users/PC/Downloads/chess/BROWSER_EXTENSION_NARRATIVE_JSON_AUDIT_GUARDRAILS_2026-12-26.md (P2 motif ownership); fix není implementován (fix_status not_documented)
+
+#### GT-141 (lichess-061): generic:celkově flagoval ukotvenou větu s reálnými čísly; soft-only draft neměl správný skip reason
+**Server:** lichess-analyzer | **Status:** Fixed | **Typ:** Validation — generic phrase anchor
+
+**Symptom:** l0jWCLVt deep dostal format_valid=false a format_violations=['generic:celkově'], přestože věta Celkově jsi měl 25 nejlepších tahů a 65.5 % kvalitních tahů obsahovala faktová čísla. Claim audit byl čistý a editor byl přeskočený jako clean_draft, což vypadalo jako tichý rozpor.
+**Root cause:** generic_phrase_violations kontroloval pouhý substring v celém textu bez ohledu na to, zda věta nese grounded anchor; soft-only draft pak dostal editor_skip_reason clean_draft místo soft_warning_only.
+**Fix:** generic_phrase_violations je sentence-scoped a flaguje phrase jen ve větě bez grounded move ref/čísla z fact packu; soft-only draft dostává editor_skip_reason='soft_warning_only'; testy anchored/unanchored generic a soft skip. D71.
+**Pravidlo:** P125
+**Provenance:** source-read — file: src/lichess_analyzer_mcp/services/narrative_v2.py:824-847; file: src/lichess_analyzer_mcp/services/narrative_pipeline.py:482-489; test: tests/test_narrative_v2.py::test_generic_filler_only_flagged_without_grounded_anchor; tests/test_narrative_pipeline.py::test_deep_pipeline_skips_editor_on_soft_style_only_draft
+
+#### GT-142 (lichess-062): Editor gate porovnával počet porušení, takže editor mohl vyměnit jednu tvrdou chybu za jinou
+**Server:** lichess-analyzer | **Status:** Fixed | **Typ:** Pipeline — editor acceptance gate
+
+**Symptom:** Původní podmínka len(edited_hard) <= len(draft_hard) přijala editor, i když draft měl tvrdou chybu A a editor přinesl jinou tvrdou chybu B (stejný počet). Editor tedy mohl text zhoršit a přesto vyhrát.
+**Root cause:** Comparison used cardinality instead of identity of violations; set of hard violations wasn't required to be subset of draft's set.
+**Fix:** Přidán _editor_can_replace(edited_hard, draft_hard) = set(edited_hard) <= set(draft_hard); accepted = True jen pro subset; přidán unit test, že výměna boilerplate za jargon vrací False a subset/empty vrací True.
+**Pravidlo:** P126
+**Provenance:** source-read — file: src/lichess_analyzer_mcp/services/narrative_pipeline.py:404-410,523-535; test: tests/test_narrative_review_d71.py::test_editor_cannot_swap_one_hard_violation_for_another; ::test_editor_that_breaks_the_contract_does_not_replace_the_draft; commit: d4d91a6
+
+#### GT-143 (lichess-063): Docs gate byl zelený, i když navigace ukazovala na starý CURRENT STATE handoff; strukturální count/hash nekontroluje sémantickou aktuálnost
+**Server:** lichess-analyzer | **Status:** Mitigated | **Typ:** Documentation — current state gate
+
+**Symptom:** Po LLM narativním maratonu README, docs/00_DOCS_CONTRACT, docs/03 a lokální .ai_state.json odkazovaly na handoff 2026-12-21 / staré verze (bridge 0.4.3, 714 testů), přestože kód byl jinde; verify_docs_trimming.py PASS.
+**Root cause:** Dated CURRENT STATE artefakt a navigační odkazy nebyly jediný živý ukazatel; docs gate kontroloval count/hash/bytes/version-string, ale neaktuálnost current-state pointeru a neporovnával verze/testy s realitou. Lokální ignored .ai_state.json driftuje mimo git.
+**Fix:** Commit 6079d11: nový dated docs/SESSION_HANDOFF_2026-12-23.md jako jediný CURRENT STATE, SUPERSEDED banner starého handoffu, aktualizace README/00_DOCS_CONTRACT/03 a gate count 13->14; zapsaný refresh v CHANGELOG. Později byl handoff aktualizován inline (D66-D71), což zůstává rizikem dalšího driftu.
+**Pravidlo:** P127
+**Provenance:** source-read — commit: 6079d11; file: scripts/verify_docs_trimming.py:71-76; file: docs/SESSION_HANDOFF_2026-12-23.md:1-13; session_quote: 2026-12-23 audit artefaktů
+
+#### GT-144 (lichess-064): Kanonická dokumentace driftuje za runtime verzemi a appended sekce překračují docs budget
+**Server:** lichess-analyzer | **Status:** Documented | **Typ:** Documentation — version drift gap
+
+**Symptom:** Runtime po D71: prompt 3.2, fact pack 3.4, validátor 2.9, vector 0.4, deep facts 1.1. docs/05_LLM_NARRATIVE_COACHING.md:14 stále uvádí fact pack 3.3 / prompt 3.1 / validátor 2.8; docs/00_DOCS_CONTRACT.md:12,33 uvádí narrative_fact_vector v0.2. D71 přidal ~2.5 kB do docs a způsobil docs budget FAIL 324 556 B > 322 000 B; po zkrácení prošlo 321 712 B, ale číselný drift v horním souhrnu zůstal.
+**Root cause:** Verze a fakta jsou v kanonických docs duplikované na více místech (summary řádky, D71 sekce, docs/00 odkaz, starý handoff); při rychlých verzních bumpech se aktualizuje jen nejnovější sekce a staré summary zůstává. Docs budget gate je jen celkový byte limit, ne konzistence verzí.
+**Fix:** not_documented — D71 docs zkráceny pod budget (částečný zásah), číselný drift verzí zůstává; fix není uzavřen.
+**Pravidlo:** P128
+**Provenance:** summary — file: docs/05_LLM_NARRATIVE_COACHING.md:14,22,128,145-150; file: docs/00_DOCS_CONTRACT.md:12,33; file: src/lichess_analyzer_mcp/services/narrative_v2.py:43-45; src/lichess_analyzer_mcp/services/narrative_vector.py:44; src/lichess_analyzer_mcp/services/deep_facts.py:24; session_quote: verify_docs_trimming 2026-12-27: FAIL 324556 B; po trim 321712 B PASS; částečně: D71 docs zkráceny pod budget, číselný drift verzí zůstává; fix_status not_documented
+
+#### GT-145 (lichess-065): Chybový detail a selhané pokusy se ztrácely mezi bridge a UI
+**Server:** lichess-analyzer | **Status:** Fixed | **Typ:** Diagnostics — LLM failure detail
+
+**Symptom:** Když LLM narace selhala (timeout, prázdný content, všechny providery), UI ukázalo jen obecné „LLM provider neodpověděl“; bridge API posílal detail, ale extension ho zahodila. generate_narrative hlásil jen „no LLM narrative produced“ bez reason a provider chyb a selhané worker/GET pokusy se nikam nepersistovaly, takže nešlo zjistit, co se stalo.
+**Root cause:** Extension api() četl jen data.error a ignoroval data.detail; bridge RuntimeError neskládal llm.reason ani attempts[].error; worker_loop a GET catch pouze vrátily chybu volajícímu bez zápisu do sidecaru.
+**Fix:** api() přidává data.detail k chybě; generate_narrative skládá reason a provider errors do exception; worker/GET zapisují selhané pokusy do JSONL sidecaru narrative_failures.jsonl (ts, game_id, color, depth, narrative_depth, error); UI zobrazí konkrétní důvod místo obecné hlášky. Testy reason/log/detail v test_bridge a test_extension_background. D68 e3ac114.
+**Pravidlo:** P19
+**Provenance:** source-read — file: extension/background.js:25-47; file: scripts/bridge.py:757-781,909-922; file: scripts/bridge.py:1465-1482,2195-2205; file: extension/report.js:2369-2377; test: tests/test_bridge.py:1640-1674; tests/test_extension_background.py:94-103; commit: e3ac114
+
 ---
 
-## 4. Průřezová pravidla P1–P109 + P-GCP-01..05 (kanon; P84–P89 rezervovány epistemické řadě)
+## 4. Průřezová pravidla P1–P128 + P-GCP-01..05 (kanon; P84–P89 rezervovány epistemické řadě)
 
 ### P1 — Paralelizace
 Jakmile tool iteruje N>1 nezávislých zdrojů (repozitáře, soubory, API), použij `ThreadPoolExecutor`. Počet workerů: min(4, N). I/O-bound operace skálují lineárne do ~8 vláken.
@@ -1135,6 +1383,8 @@ Současně: client timeout config (např. opencode `timeout` v `opencode.jsonc`)
 
 **Varování (GT-089):** submit+poll NEchrání před stderr deadlockem — pokud timeouting `search_status`/`health_check` (ne jen submit), je server frozen (stderr pipe full, lastResort/StreamHandler), ne job běžící; root logger MUSÍ být na FileHandler (P25).
 
+**Aktualizace (GT-136):** async submit+poll sám nestačí; interní stage budgety (LLM, engine, draft/editor/retry) musí odpovídat měřené multi-call latenci a být sladěné s timeoutem jobu (LLM budget = deadline - elapsed - reserve, retry čerpá celý zbývající budget, deep draft 60 %, editor cap 90 s). Reference: GT-136.
+
 ### P14 — Windows path quoting
 - Vzdy `pathlib.Path` (nikdy string concatenation)
 - Pri predání cesty subprocessu: `str(resolved_path)` + explicitní quoting
@@ -1160,6 +1410,8 @@ Kazdý MCP server pro LLM agenty musí:
 
 ### P19 — Structured logging v scrape path
 Kazdý scrape modul musí mít: per-card `logger.warning()`, skip counter, 0-ads `logger.error()` alert.
+
+**Aktualizace (GT-145):** runtime LLM/API selhání: chybový detail ze serveru se nesmí zahodit v klientu, exception musí nést reason a provider errors a každý selhaný background/HTTP pokus se zapíše jako strukturovaný JSONL záznam (game/color/depth/error); UI ukáže konkrétní důvod. Reference: GT-145.
 
 ### P20 — ETL health check / session-start protocol
 Kazdý MCP server s externími zdroji musí mít: ETL runner + session-start health check + alert threshold (>20% pokles matched ads).
@@ -1231,6 +1483,8 @@ if __name__ == "__main__":
 ### P31 — LLM max_tokens pro coaching
 Coaching pipeline s 6+ patterny a 5 sekcemi vyzaduje `max_tokens >= 4000`. Default 2000 testovat na reprezentativním vzorku.
 
+**Aktualizace (GT-119):** u reasoning modelů (např. OpenCode Go deepseek-v4.1-flash) se reasoning tokeny odečítají ze stejného completion budgetu jako viditelná odpověď; 5000 tokenů může vyčerpat reasoning a vrátit HTTP 200 s prázdným content / `finish_reason=length`. Limit musí pokrýt reasoning + odpověď (zde default 12000), logovat `reasoning_tokens` a prázdný content s reasoning tokeny vyhodnotit jako `reasoning_exhausted` (fallback/retry), nikdy neplatná odpověď; příliš rigidní prompt pravidla mohou vyvolat reasoning smyčku. Reference: GT-119.
+
 ### P32 — Cascade status exposure
 Cascade fallback musí expose per-provider status (attempted/skipped/error + tokens + cost) do výstupu. Nikdy netlacit stav provideru.
 
@@ -1264,11 +1518,15 @@ Per-game LLM analyzu cacheovat do `{game_id}_llm.json`. Agregace pouzívá summa
 ### P42 — Cascade resilience
 Timeout nebo error jednoho providera v cascade nesmí blokovat pipeline. Cascade je resilience pattern — dalsí provider v poradí prevezme.
 
+**Aktualizace (GT-124):** negative cache musí oddělit transientní selhání (timeout/5xx) od tvrdých (401/402/403/404/410): soft TTL krátké (15 s), hard TTL dlouhé; explicitně zvolený provider smí soft guard obejít, ne hard. Jeden timeout nesmí potichu zablokovat navazující stage/user požadavek. Reference: GT-124.
+
 ### P43 — Pipeline mode (monolit vs inkrementalni)
 N≤30 → monolit (1 LLM call). N>30 → inkrementalni (per-game cache + aggregate). Golden rules: rychlá analýza = monolit, hromadná / PGN import = inkrementalni. Explicitní override pres `PIPELINE_MODE` env var.
 
 ### P44 — Contract testy mezi moduly (Consumer-Driven Contract)
 Kazdy modul v pipeline (Stockfish analyzer → prompt builder → LLM) musi mit contract test, ktery overuje konzistenci klícu mezi producerem a consumerem. Consumer definuje kontrakt (jake klíce potrebuje). Test je schema test na realnych datech + placeholder detection. Profesionalni nastroj: Pact. Lightweight varianta: `assert key in data` + `assert "?" not in prompt`. Reference: `01_METODIKY/05_testing/contract_testing_ontologie_v1.md`.
+
+**Aktualizace (GT-121):** renderer, validátor a claim audit musí sdílet jeden allowed-vocabulary kontrakt; renderer nesmí emitovat token, který validátor odmítá, a claim audit musí znát všechny tvary (např. `prev_move_label`). Testuj celý řetěz render → validate → claim audit na reálných datech. Reference: GT-121.
 
 ### P45 — API key health check pri startupu
 `verify_api_keys()` v `server.py`. Lightweight ping (max_tokens=1, timeout=10s, per-provider). Detekuje neplatny/vyprseny/rate-limited klic pred prvnim tool volanim. Fail fast. Reference: GT-060.
@@ -1311,6 +1569,8 @@ K0 (orákulum/engine) je samostatný noise channel. Každý run reportuje: depth
 
 ### P58 — Cache version governance
 Cache klíč musí obsahovat verzi kódu (`detector_version`). Při cache load: version mismatch → log warning → re-analyze. Nikdy nepoužívat stale cache po code change. Reference: GT-074.
+
+**Aktualizace (GT-132):** derived hodnota v cache musí nést `method id`; při změně metody se přepočítá z uložených raw dat při čtení (bez invalidace cache a bez nového engine callu), legacy hodnota zůstává diagnostická. **Aktualizace (GT-139):** cache identita musí obsahovat hash všech vstupů, které mění výstup — včetně deep facts a mutable history snapshotu; source hash musí zahrnovat modul produkující tato fakta. Reference: GT-132, GT-139.
 
 ### P59 — PV jsou sekvenční variace
 Stockfish PV v multi-PV módu jsou sekvenční variace, ne paralelní alternativy. Každý PV tah aplikovat na kopii boardu. Nikdy nevalidovat N-tý PV tah proti root pozici. Reference: GT-075.
@@ -1434,6 +1694,8 @@ Zápis do indexu/DB nepatří do smyčky po jednotlivých operacích. Stanov hra
 ### P106 — Identita entity je persistentní ID, ne jméno ani cesta
 Jméno a hierarchická cesta jsou popisky, ne klíče. Párování, audit a dedup vždy přes persistentní identitu; jméno používej jen pro reporting. Duplicitní jména v různých kontejnerech a rename jinak rozbijí párování (audit 0/53 a 0/34 = „všechno špatně", přestože data existují). Reference: GT-114.
 
+**Aktualizace (GT-120):** cache identita (produced i expected) musí mít jednoho vlastníka — jednu sdílenou funkci; display/provenance label (`hash_unknown_cache`, `live`) není identita a nesmí být v cache key. Každá dimenze měnící výstup (model, depth, history) musí být explicitní a testovaná roundtripem. Reference: GT-120.
+
 ### P107 — Kontejner ≠ přímá geometrie: klasifikuj dřív, než měříš
 Před geometrickými kontrolami klasifikuj entitu jako kontejner (group/component instance) nebo přímou mesh. Transformace kontejneru (rotace, bbox) není rotace/bbox geometrie uvnitř — měřit obojí na stejné úrovni vyrábí falešné BLOCK (28 BLOCK na validním modelu). Reference: GT-116.
 
@@ -1442,6 +1704,63 @@ Resolver, který čte slovník, musí výsledek resoluce vracet jako kandidáta 
 
 ### P109 — Mapování role → system má jednoho vlastníka
 Je-li hodnota (např. `system`) odvozena z role, smí ji definovat právě jedno místo. Dvě definice (`vocab.roles`, `registry.tag_map`) plus třetí implicitní dopočet v konzumentovi (`kind=="reference"` přepíše `system`) vytvoří konflikt, který záplata v konzumentovi jen skryje. Oprava = migrace slovníku na jednoho vlastníka, ne podmínka v gate. Reference: GT-118.
+
+### P110 — Outcome validátor musí zvládnout přirozený slovosled i materiálový objekt
+Deterministická outcome claim detekce nesmí být jen seznam kanonických frází. Musí pokrýt český volný slovosled s fillery (např. „Partii jsi prohrál“, „Nakonec jsi vyhrál“), odlišit výsledek partie od materiálového objektu („vyhrál jsi věž“) a před hlášením mismatch ověřit, zda nejde o false positive. Testuj pozitivní i negativní přirozené věty. Reference: GT-122.
+
+### P111 — Rankingy a derived výběr používají capped/robustní metriku, raw outlier jen audit
+Raw ACPL s matovým outlierem nesmí řídit minimum fáze, `what_worked`, `best_phase` ani narrative fakta. Pro porovnání, ranking a coaching používej capped hodnotu konzistentní s varováním (sdílený helper mezi rendererem a coaching pipeline); raw ponech jen v auditním řezu a nikdy nemíchej obojí do stejného rankingu. Reference: GT-123.
+
+### P112 — Cold-cache drahý krok budgetovat na kompletní cacheovatelný výsledek
+Pokud partial výsledek nelze cachovat, nesmí vzniknout příliš krátkým budgetem, který vede k jeho opakování. Downstream/narrative job musí běžet s budgetem, který pokryje kompletní deterministickou analýzu (např. `--mode deep`), a timeout musí zahrnout cold-cache cestu; kompletní analýza se zacachuje. Reference: GT-125.
+
+### P113 — Enriched evidence musí být aplikovaná před všemi derived konzumenty
+Když pipeline obohatí tah/PV o nový důkaz, všechny derived views (`tactical_motifs.allowed`, deep facts, renderer, metriky) musí číst stejnou obohacenou reprezentaci. Jinak jedna část tvrdí unavailable a druhá má odpověď. Přidej contract test enriched -> derived s explicitním basis. Reference: GT-126.
+
+### P114 — Taktický predikát musí testovat obrannou větev (okamžité braní útočníka/mezitah)
+Domain predikát, který tvrdí hrozbu, musí projít obě strany: zisk na cíli i právní odpověď obránce. Pokud obránce může útočníka okamžitě vzít s SEE >= 0, hrozba neexistuje; predikát bez obranné větve je zakázaný a vyžaduje negativní fixture. Reference: GT-127.
+
+### P115 — Měř skutečný LLM vstup, ne sousední veřejné schéma
+Token/kompresní evaluace musí měřit serializované system+user messages, které jdou do modelu. Veřejný reportovací kontrakt nebo jiný JSON není prompt, i když nese podobná data; nejdřív capture skutečného vstupu a jeho délky. Před zavedením projection porovnej skutečný prompt, ne compact JSON. Reference: GT-128.
+
+### P116 — JS handler musí používat destrukturalizované parametry a statický scope test
+Po přidání nového pole do message handleru zkontroluj, zda je v destrukturalizovaném parametru; nikdy nereferencuj `message` uvnitř handleru bez `message` parametru. Statický test parsuje handler a ověřuje použité identifikátory/parametry. Reference: GT-129.
+
+### P117 — Doménové objekty serializovat na primitivní kontrakt na JSON hranici
+Objekt z enginu/knihovny (např. `chess.Move`) nesmí téci do `json.dumps`; na výstupní hranici ho převeď na deklarovaný primitivní typ (UCI string). Regresní test použij s objekty stejného typu, jako vrací reálný engine (FakeMove), ne jen s stringy. Reference: GT-130.
+
+### P118 — Per-move accuracy je kalibrovaná sekundární metrika, ne verdikt hry
+Přesnost odvozená z cp-loss průměru nesmí být sama dominantním hodnocením partie. Kalibruj ji na win-probabilitu (clamp sentinelů, dokumentovaná metoda), publikuj `accuracy_method` a vždy ji veď vedle distribuce kvality tahů a počtu/severity chyb; při změně metody nepřenášej staré číslo bez přepočtu. Reference: GT-131.
+
+### P119 — Pozitivní tvrzení o nepřítomnosti chyb musí projít všemi severity signály
+Než report nebo coaching řekne „bez blunderů“ / „žádná chyba“, ověř všechny nezávislé severity signály (`cp_loss`, `game_impact`, `decisive`, win-prob loss). Nepřítomnost jedné kategorie nesmí vytvořit pozitivní strength, pokud jiný signál označuje rozhodující chybu. Reference: GT-133.
+
+### P120 — Doménová KB smí potlačit false positive jen exact deterministic match a s auditní stopou
+Domain knowledge (book/teorie) smí ovlivnit klasifikaci jen když je trigger přesně a deterministicky doložen (prefix / přesně vymezený fallback), scope je jen daný tah a ostatní chyby zůstávají. Potlačený záznam musí nést důvod a auditní stopu; KB je kontext, ne detektor a ne omluva. Reference: GT-134.
+
+### P121 — Label ve slovníku není důkaz detektoru; nová sémantika motivu patří do aditivního namespace
+Přítomnost názvu v translation/schema slovníku neznamená, že ho pipeline umí detekovat. Před použitím prověř emitery. Pokud existující pole čtou predikáty/patterny, nesmí se jeho sémantika rozšířit na nové motivy: zaveď nový aditivní namespace s verzovanou KB, predikátem, witnessem a metodou, staré pole ponech beze změny. Reference: GT-135.
+
+### P122 — Neznámý výsledek zakazuje outcome tvrzení
+Když zdroj nezná výsledek (`result='*'`, chybějící PGN hlavička), žádné tvrzení o výhře/prohře/remíze nesmí projít jako fakt; klasifikuj jako unverifiable/block a ponech hmotná tvrzení oddělená. Validátor nesmí unknown interpretovat jako allow. Reference: GT-137.
+
+### P123 — Jedna publikační predicate pro všechny cesty narace
+Narace je publikovatelná jen když `format_valid=true` nebo jen explicitně soft warningy; stejný predicate musí platit pro explicitní generování, DB cache, report-file fallback, UI status i export. Invalidní text může zůstat pro diagnostiku, ale nesmí se vydávat za hotový rozbor. Reference: GT-138.
+
+### P124 — Taktický motiv v naraci musí mít auditovatelnou roli a aktéra
+Každé tvrzení o motivu je strukturální claim (`actor`, `role` executed/missed/allowed, `move_ref`, `motif_id`, `target`, `strength`). Validuj proti fact vectoru, zejména že hrozba není vynucený zisk a že role patří správnému hráči; prompt sám není důkaz. Reference: GT-140.
+
+### P125 — Textové heuristiky musí být sentence- a anchor-scoped
+Zakázané/obecné fráze nejsou důkaz prázdného textu, pokud věta nese konkrétní podložené číslo/tah. Validátor má frázi flagovat jen bez grounded anchoru a explicitně odlišit soft-warning-only stav od `clean_draft`. Reference: GT-141.
+
+### P126 — Náhradní výstup se přijímá podle množiny chyb, ne podle počtu
+Při porovnání draftu a editoru/opravy nestačí počet violation tokenů. Nový výstup je přijatelný jen když jeho hard violations jsou podmnožinou předchozích (žádná nová chyba); výměna jedné chyby za jinou musí být odmítnuta. Reference: GT-142.
+
+### P127 — Docs/state gate musí kontrolovat aktuální CURRENT STATE pointer a verze, ne jen count/hash
+Operační docs gate musí ověřit, že aktivní CURRENT STATE odkaz je jediný, aktuální datum/verze sedí s kódem, staré handoffy mají SUPERSEDED banner a lokální ignore state není zdrojem pravdy. Zelený strukturální gate nesmí maskovat sémanticky stale navigaci. Reference: GT-143.
+
+### P128 — Kanonická dokumentace musí mít jeden verzovaný snapshot a průběžně se aktualizovat
+Verze kontraktu uváděj na jednom autoritativním místě a odkazy z ostatních dokumentů na něj; při každém bumpu aktualizuj i staré summary odkazy. Do docs budgetu nepřidávej další append bez nahrazení/zkrácení zastaralého textu. Reference: GT-144.
 
 ### P-GCP-01 — Při 403 v GCP ověřit všech 5 autentizačních vrstev
 IAM role → Access Scopes (nejčastější příčina) → Metadata Server identity → Workspace vs Cloud scope mismatch → Service Account quota. Nejčastější selhání: vrstva 2 nebo 4. Reference: GT-GCP-001.
@@ -1460,7 +1779,7 @@ Při zacyklení v chybách >30 minut: smazat poškozený soubor → vložit ově
 
 ---
 
-## 5. Diagnostický filtr — 94 checkpointů
+## 5. Diagnostický filtr — 113 checkpointů
 
 ### A — Časové konstanty
 1. Je subprocess timeout kratsí nez MCP client timeout? (P2)
@@ -1612,6 +1931,29 @@ Při zacyklení v chybách >30 minut: smazat poškozený soubor → vložit ově
 93. Vrací resolver výsledek do slovníku jako kandidáta k zápisu (jméno + původ + jistota)? Je úspěšnost resoluce měřená testem? (P108)
 94. Má mapování role → system právě jednoho vlastníka — bez druhého zdroje a bez implicitního přepisu v konzumentovi? (P109)
 
+### Z — Harvest 2026-12-27 (P110–P128)
+
+95. Zvládá outcome validátor český volný slovosled s fillery a odlišuje výsledek partie od materiálového objektu („vyhrál jsi věž“)? (P110)
+96. Používají rankingy a derived výběr (best phase, what_worked) capped/robustní ACPL místo raw outlieru? (P111)
+97. Je cold-cache drahý krok budgetovaný na kompletní cacheovatelný výsledek (žádné opakované partial běhy)? (P112)
+98. Čtou všechny derived konzumenty stejnou obohacenou reprezentaci tahu/PV (enriched evidence before derived)? (P113)
+99. Testuje taktický predikát obě strany — zisk na cíli i obráncovu okamžitou odpověď s SEE >= 0? (P114)
+100. Měří token/kompresní evaluace skutečný serializovaný system+user vstup, ne sousední reportovací JSON? (P115)
+101. Je nové pole JS handleru v destrukturalizovaném parametru a existuje statický scope test (žádné `message` mimo scope)? (P116)
+102. Jsou doménové objekty (chess.Move) na JSON hranici převedené na primitivní typ (UCI) a testované s FakeMove? (P117)
+103. Je per-move accuracy kalibrovaná sekundární metrika s `accuracy_method` a kvalita tahů je primární? (P118)
+104. Prochází pozitivní tvrzení „bez blunderů“ všemi severity signály (cp_loss, game_impact, decisive)? (P119)
+105. Potlačuje doménová KB jen exact deterministic match s auditní stopou a scope jen daný tah? (P120)
+106. Ověřuje použití slovníku skutečné emitery a je nová sémantika motivů v aditivním namespace? (P121)
+107. Blokuje neznámý výsledek (`*`) všechna outcome tvrzení místo allow? (P122)
+108. Platí jedna publikační predicate pro generování, cache, report-file fallback, UI i export? (P123)
+109. Nese každé tvrzení o taktickém motivu auditovatelnou roli, aktéra, move_ref, motif_id a cíl? (P124)
+110. Jsou textové heuristiky sentence- a anchor-scoped a liší soft-warning-only od clean_draft? (P125)
+111. Přijímá editor náhradní výstup jen když hard violations jsou podmnožinou původních, ne podle počtu? (P126)
+112. Kontroluje docs gate jediný CURRENT STATE pointer, verze vs kód a SUPERSEDED staré handoffy? (P127)
+113. Má kanonická dokumentace jeden verzovaný snapshot a nahrazuje zastaralý text místo appendu nad budget? (P128)
+
+
 ---
 
 ## 6. EROI rozhodovací framework
@@ -1744,23 +2086,43 @@ Při zakládání nového MCP repozitáře:
 78. **Zpětná vazba slovníku** (P108) — resolver vrací naučené jméno jako kandidáta k zápisu s původem a jistotou. Source: GT-117.
 79. **Jeden vlastník mapování** (P109) — role → system definuje právě jedno místo, žádný implicitní přepis v konzumentovi. Source: GT-118.
 
+80. Outcome validátor: český volný slovosled + odlišení výsledku partie od materiálového objektu (P110). Source: GT-122.
+81. Capped/robustní ACPL pro ranking a derived výběr; raw outlier jen v auditu (P111). Source: GT-123.
+82. Cold-cache budget na kompletní cacheovatelný výsledek; partial se neopakuje (P112). Source: GT-125.
+83. Enriched evidence aplikovaná před všemi derived konzumenty (P113). Source: GT-126.
+84. Taktický predikát testuje obrannou větev (okamžité braní útočníka/mezitah) (P114). Source: GT-127.
+85. Měř skutečný LLM vstup (serializované system+user messages), ne sousední veřejný JSON (P115). Source: GT-128.
+86. JS handler: nové pole do destrukturalizace + statický scope test (P116). Source: GT-129.
+87. JSON hranice: doménové objekty převádět na primitiva (UCI), test s FakeMove (P117). Source: GT-130.
+88. Per-move accuracy kalibrovaná sekundární metrika vedle kvality tahů a chyb (P118). Source: GT-131.
+89. Pozitivní tvrzení o nepřítomnosti chyb musí projít všemi severity signály (P119). Source: GT-133.
+90. Doménová KB potlačuje false positive jen exact deterministic match s auditní stopou (P120). Source: GT-134.
+91. Label ve slovníku není důkaz detektoru; nová sémantika motivu do aditivního namespace (P121). Source: GT-135.
+92. Neznámý výsledek (`*`) zakazuje outcome tvrzení (P122). Source: GT-137.
+93. Jedna publikační predicate pro všechny cesty narace (P123). Source: GT-138.
+94. Taktický motiv v naraci musí mít auditovatelnou roli a aktéra (P124). Source: GT-140.
+95. Textové heuristiky sentence- a anchor-scoped; soft-only odlišit od clean_draft (P125). Source: GT-141.
+96. Náhradní výstup se přijímá podle množiny hard violations, ne podle počtu (P126). Source: GT-142.
+97. Docs/state gate kontroluje CURRENT STATE pointer a verze vs kód, ne jen count/hash (P127). Source: GT-143.
+98. Kanonická dokumentace má jeden verzovaný snapshot a nahrazuje zastaralý text místo appendu (P128). Source: GT-144.
+
 ---
 
 ## 8. Statistiky
 
 | Metrika | Hodnota |
 |---------|---------|
-| Celkem GT | **121** (GT-001..GT-118, mezery GT-082/GT-084 + GT-GCP-001..GT-GCP-005) |
-| Fixed (vč. „Fixed / Mitigated", „Fixed (policy)") | 86 |
-| Implemented | 6 |
-| Mitigated | 9 |
-| Documented | 17 |
+| Celkem GT | **148** (GT-001..GT-145, mezery GT-082/GT-084 + GT-GCP-001..GT-GCP-005) |
+| Fixed (vč. „Fixed / Mitigated", „Fixed (policy)") | 104 |
+| Implemented | 7 |
+| Mitigated | 10 |
+| Documented | 24 |
 | Workaround | 2 |
 | Pending | 1 |
-| **Kontrolní součet** | **121** |
+| **Kontrolní součet** | **148** |
 
-Rozpad: environment/CI 11 · application logic 64 · cross-repo 17 · cross-LLM audit 5 (GT-061..065) · DBCL Phase 2 7 (GT-071..077) · data-correctness batch 1 (GT-079) · ASCII-NOM 1 (GT-080) · engine adaptive cache 1 (GT-106) · GCP infra 5 (GT-GCP-001..005) · kultura-db 2 (GT-107..108) · hostice-vodochody 3 (GT-109..111) · cad2llm 7 (GT-112..118).
+Rozpad: environment/CI 11 · application logic 64 · cross-repo 17 · cross-LLM audit 5 (GT-061..065) · DBCL Phase 2 7 (GT-071..077) · data-correctness batch 1 (GT-079) · ASCII-NOM 1 (GT-080) · engine adaptive cache 1 (GT-106) · GCP infra 5 (GT-GCP-001..005) · kultura-db 2 (GT-107..108) · hostice-vodochody 3 (GT-109..111) · cad2llm 7 (GT-112..118) · lichess narrative/accuracy harvest 27 (GT-119..GT-145; 21 source-read + 6 summary open gapů).
 
 ---
 
-*MCP_GROUND_TRUTH_postmortem_agregovany_v2.md — 2026-08-31 — v21 (souborová generace v2) — trim iterace A nad v1/v19 dle sémantické analýzy 2026-08-26 + update 2026-08-31: (1) dedup `Pravidlo:` textů entrií → ukazatele, kanonický text výhradně §4; (2) kanonizace P80–P83 a P90–P97 do §4 (ve v1 definovány pouze inline); (3) odstranění duplicitního footer changelogu, per-version poznámek ve statistikách a sebekorekčního narrativu (plná historie verzí = git log repa; komprese −30 % při zachování 109 GT záznamů, 49 Provenance polí a všech file:line referencí); (4) integritní opravy: titulek §4 (P1–P97), titulek §5 (82 checkpointů), reference GT-083 P71→P70, dokumentace mezer GT-082/GT-084 a P78/P79, stale rozsah v úvodu §3.7 + GT-106/P97 (engine adaptive cache, batch 20 měření). Originál v1 zachován do validace v2 (rozhodnutí autora 2026-08-26); po validaci přesunout do `_ARCHIVE/`. Header/footer verze 21 konzistentní. — update 2026-09-25 (v22): (5) přidány GT-107..GT-108 (nový server `kultura-db`: runner exit-code kontrakt + ASCII-only `.ps1` invariant) a pravidla P98/P99, nová §3.8, §4 titulek P1–P99, §5 rozšířena na 84 checkpointů (sekce W), §7 na 69 položek, statistiky 111/Documented 20/51 Provenance polí, sync zrcadel `mcp-retrieval` + `ML_Ops_edukace`; header/footer verze 22 konzistentní. — update 2026-10-09 (v23): (6) přidány GT-109..GT-111 (nový server `hostice-vodochody`, aliases `zakazky-00N`: JScript/cscript test kontrakt, cross-language parity fixture, stale předpověď ve statickém HTML) a pravidla P100–P102, nová §3.9 (screening: 12 dotazů gt_search proti 111 entrím, ~8 zamítnuto jako inferovatelných), §4 titulek P1–P102, §5 rozšířena na 87 checkpointů (sekce X), §7 na 72 položek, statistiky 114 (82/6/6/17/2/1)/54 Provenance polí, sync zrcadel `mcp-retrieval` + `ML_Ops_edukace` (gt_full.jsonl, gt_rules.json, gt_meta.json, gt_schema.json — enum serverů doplněn o `kultura-db` drift + `hostice-vodochody` — gt_catalog_full_render.md); header/footer verze 23 konzistentní. — update 2026-11-04 (v24): (7) přidány GT-112..GT-118 (nový server `cad2llm`, aliases `cad2llm-00N`: idempotentní patch, exportní kontrakt, identita vs. cesta, persist boundary, kontejner vs. mesh, učení slovníku, role → system) a pravidla P103–P109, nová §3.10 (screening: 10 dotazů gt_search proti 114 entrím, sekundární kandidáti odloženy na GT-119+), §4 titulek P1–P109, §5 rozšířena na 94 checkpointů (sekce Y), §7 na 79 položek, statistiky 121 (86/6/9/17/2/1), sync zrcadel `mcp-retrieval` + `ML_Ops_edukace` (gt_full.jsonl, gt_rules.json, gt_meta.json, gt_schema.json — enum serverů doplněn o `cad2llm` — gt_catalog_full_render.md); header/footer verze 24 konzistentní.*
+*MCP_GROUND_TRUTH_postmortem_agregovany_v2.md — 2026-08-31 — v21 (souborová generace v2) — trim iterace A nad v1/v19 dle sémantické analýzy 2026-08-26 + update 2026-08-31: (1) dedup `Pravidlo:` textů entrií → ukazatele, kanonický text výhradně §4; (2) kanonizace P80–P83 a P90–P97 do §4 (ve v1 definovány pouze inline); (3) odstranění duplicitního footer changelogu, per-version poznámek ve statistikách a sebekorekčního narrativu (plná historie verzí = git log repa; komprese −30 % při zachování 109 GT záznamů, 49 Provenance polí a všech file:line referencí); (4) integritní opravy: titulek §4 (P1–P97), titulek §5 (82 checkpointů), reference GT-083 P71→P70, dokumentace mezer GT-082/GT-084 a P78/P79, stale rozsah v úvodu §3.7 + GT-106/P97 (engine adaptive cache, batch 20 měření). Originál v1 zachován do validace v2 (rozhodnutí autora 2026-08-26); po validaci přesunout do `_ARCHIVE/`. Header/footer verze 21 konzistentní. — update 2026-09-25 (v22): (5) přidány GT-107..GT-108 (nový server `kultura-db`: runner exit-code kontrakt + ASCII-only `.ps1` invariant) a pravidla P98/P99, nová §3.8, §4 titulek P1–P99, §5 rozšířena na 84 checkpointů (sekce W), §7 na 69 položek, statistiky 111/Documented 20/51 Provenance polí, sync zrcadel `mcp-retrieval` + `ML_Ops_edukace`; header/footer verze 22 konzistentní. — update 2026-10-09 (v23): (6) přidány GT-109..GT-111 (nový server `hostice-vodochody`, aliases `zakazky-00N`: JScript/cscript test kontrakt, cross-language parity fixture, stale předpověď ve statickém HTML) a pravidla P100–P102, nová §3.9 (screening: 12 dotazů gt_search proti 111 entrím, ~8 zamítnuto jako inferovatelných), §4 titulek P1–P102, §5 rozšířena na 87 checkpointů (sekce X), §7 na 72 položek, statistiky 114 (82/6/6/17/2/1)/54 Provenance polí, sync zrcadel `mcp-retrieval` + `ML_Ops_edukace` (gt_full.jsonl, gt_rules.json, gt_meta.json, gt_schema.json — enum serverů doplněn o `kultura-db` drift + `hostice-vodochody` — gt_catalog_full_render.md); header/footer verze 23 konzistentní. — update 2026-11-04 (v24): (7) přidány GT-112..GT-118 (nový server `cad2llm`, aliases `cad2llm-00N`: idempotentní patch, exportní kontrakt, identita vs. cesta, persist boundary, kontejner vs. mesh, učení slovníku, role → system) a pravidla P103–P109, nová §3.10 (screening: 10 dotazů gt_search proti 114 entrím, sekundární kandidáti odloženy na GT-119+), §4 titulek P1–P109, §5 rozšířena na 94 checkpointů (sekce Y), §7 na 79 položek, statistiky 121 (86/6/9/17/2/1), sync zrcadel `mcp-retrieval` + `ML_Ops_edukace` (gt_full.jsonl, gt_rules.json, gt_meta.json, gt_schema.json — enum serverů doplněn o `cad2llm` — gt_catalog_full_render.md); header/footer verze 24 konzistentní. — update 2026-12-27 (v25): (8) přidány GT-119..GT-145 (server `lichess-analyzer`, harvest 2026-12-27 ze tří reportů: 27 entries = 21 source-read + 6 summary open gapů; A24 defer, A13 reject, A27 lokální poznámka) a pravidla P110–P128 (19 nových) a rozšíření P13, P19, P31, P42, P44, P58, P106, nová §3.11, §4 titulek P1–P128, §5 rozšířena na 113 checkpointů (sekce Z), §7 na 98 položek, statistiky 148 = 104/7/10/24/2/1, screening 58 nových CZ+EN dotazů proti v24; sync zrcadel `mcp-retrieval` + `ML_Ops_edukace` (gt_full.jsonl, gt_rules.json, gt_meta.json, gt_catalog_full_render.md, kanonický dokument); header/footer verze 25 konzistentní.*
