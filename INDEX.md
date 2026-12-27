@@ -1,6 +1,6 @@
 # INDEX — Registr všech artefaktů B2B-Knowledge-Base
 
-**Verze:** 2.8 | **Datum:** 2026-12-27 | **Účel:** Fulltextový registr s metadaty pro rychlou orientaci LLM agenta i autora
+**Verze:** 2.9 | **Datum:** 2026-12-27 | **Účel:** Fulltextový registr s metadaty pro rychlou orientaci LLM agenta i autora
 
 ---
 
@@ -271,7 +271,7 @@
 |---|--------|-------|-----|------|------|
 | MCP01 | `MCP_GROUND_TRUTH_postmortem_agregovany_v2.md\ | tento repo | postmortem | Jediný zdroj pravdy postmortemů (GT-001..145 + GT-GCP-001..005, 148 záznamů, 125 pravidel P1–P128+P-GCP-01..05); superseded 4 pitevní knihy + 2 strategie + v1 (dedup, komprese −35 %) | 9/10 |
 | MCP02 | `Hluboky_ponor_do_rezerv_Frontiery_vyvoje_MCP_serveru_v1.md` | tento repo | akční plán | Komprimovaný 3-týdenní plán rezerv MCP vývoje (F3; plná verze v git historii) | 5/10 |
-| MCP03 | `GT_RETRIEVAL_DB_UPDATE_PRINCIPLES.md` | 04_KNOWLEDGE_BASE/01_MCP/ | metodika | Invarianty INV-1..INV-10, workflow W1–W8, screening a harvest prompt pro aktualizaci GT retrieval DB (nástroj `gt_update_guide` v mcp-retrieval) | 9/10 |
+| MCP03 | `GT_RETRIEVAL_DB_UPDATE_PRINCIPLES.md` | 04_KNOWLEDGE_BASE/01_MCP/ | metodika | Invarianty INV-1..INV-10, epistemický rámec F1–F7, workflow W1–W8, screening a harvest prompt pro aktualizaci GT retrieval DB (nástroje `gt_update_guide` + `gt_epistemic_rules` v mcp-retrieval) | 9/10 |
 
 ### 01_reverse_engineering — RE case studies, binární formáty
 

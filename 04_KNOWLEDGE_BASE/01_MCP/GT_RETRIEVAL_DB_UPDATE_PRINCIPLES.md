@@ -2,9 +2,9 @@
 
 **Datum:** 2026-12-27 | **Autor:** outpost2026
 **Účel:** Formalizovat invarianty, důvody a workflow pro rozšiřování/aktualizaci GT retrieval DB a pro automatizovaný harvest kandidátních dat z vývojových session.
-**Verze:** 1.0 | **Stav:** Living document
-**Kanonická data:** `MCP_GROUND_TRUTH_postmortem_agregovany_v2.md` (GT v24, 121 entries, 106 rules)
-**Nástroj:** `mcp-retrieval` → `gt_update_guide()` vrací tento dokument rozdělený na `principles` + `harvest_prompt`
+**Verze:** 1.1 | **Stav:** Living document
+**Kanonická data:** `MCP_GROUND_TRUTH_postmortem_agregovany_v2.md` (GT v25, 148 entries, 125 rules)
+**Nástroj:** `mcp-retrieval` → `gt_update_guide()` vrací tento dokument rozdělený na `principles` + `harvest_prompt`; `gt_epistemic_rules()` vrací strukturovaný epistemický rámec F1–F7
 **Provenance:** source-read (mcp-retrieval: `retrieval.py`, `drift.py`, `README.md`; kanon v24; `05_EPISTEMIKA/`) + formulace ISSUE autora 2026-12-27
 
 ---
@@ -13,7 +13,7 @@
 
 | Otázka | Odpověď |
 |---|---|
-| Co DB je | Externí komprimovaná paměť SWE praxe autora: 121 GT entries (Symptom → Root cause → Fix → P-rule) z 8 serverů. |
+| Co DB je | Externí komprimovaná paměť SWE praxe autora: 148 GT entries (Symptom → Root cause → Fix → P-rule) z 8 serverů. |
 | Proč nemůže být v LLM | Konkrétní incidenty, root causes, fixy a P-pravidla jsou tacitní/empirická data mimo trénovací distribuci LLM. LLM je nedokáže spolehlivě rekonstruovat. |
 | Proč principy | Bez nich se při každém rozšíření opakují stejné chyby: duplicity, inferovatelný balast, neozdrojované domněnky, tichý drift kanon ↔ JSONL ↔ zrcadla, ztráta dat z dlouhých session. |
 | Co je výstup session | Harvest vrací **kandidáty** se screeningem, ne zápis do DB. Ztráta dat z dlouhého maratonu se řeší jejich včasným zachycením do kandidátního reportu. |
@@ -77,6 +77,27 @@
 
 Povinné screening dotazy: CZ i EN klíčová slova symptomu, technologie a mechanismu (`top_k=5`). U překryvu pravidla vždy `gt_list_rules()` / `gt_get_entry(id)`.
 
+### 3.3 Epistemický rámec (F1–F7) — proč a kdy použít `gt_epistemic_rules()`
+
+Kanonicita: blok mezi markery níže je zdroj pravdy pro `gt_epistemic_rules()`. Vrací účel, kdy nástroj použít, proč principy nejsou plně inferovatelné a tabulku F1–F7. Není náhrada za `gt_update_guide()` — doplňuje operační testy, které rozhodují o accept/reject/DEFER kandidáta.
+
+<!-- epistemic-rules:start -->
+**Purpose:** Poskytnout agentovi při nové analýze kandidátních záznamů srozumitelný důvod a účel: rozlišit, zda kandidát přináší trvalý informační zisk mimo LLM prior, a zabránit vzniku šumu, duplicit, GIGO a přeučení v GT retrieval DB.
+**When to use:** Při každé nové analýze kandidátních záznamů (harvest) před verdiktem accept/reject a před návrhem nové entry/pravidla; po `gt_update_guide()` a před screeningem proti katalogu. Není náhrada za `gt_update_guide()`; doplňuje operační testy F1–F7.
+**Why not inferable:** Obecné názvy epistemických principů jsou LLM známé, ale jejich operační testy, pořadí rozhodování a vazby na INV/C/P pravidla této retrieval DB inferovatelné nejsou; bez nich agent neví, kdy kandidáta přesunout do DEFER/REJECT a proč.
+**Usage:** 1. `gt_update_guide()` (INV, workflow, harvest prompt). 2. `gt_epistemic_rules()` (F1–F7). 3. Projdi kandidáty, každý ověř F1–F7 a screeningem CZ+EN; F4 bez fixu/testu = DEFER/reject, F5 jiný incident + stejný mechanismus = reuse rule_id, F7 bez K0 a APPROVED = kandidát, ne zápis. 4. Výstup = kandidáti + rejected + screening; zápis schvaluje autor.
+
+| # | Princip | Test | Invariant |
+|---|---|---|---|
+| F1 | Prior = trénovací distribuce LLM; přidaná hodnota = informační zisk mimo prior | „Napsal by to LLM bez této session?“ ANO → inferable | INV-2, C1 |
+| F2 | MDL / CR>1; pravidlo jednou, bez konstant jedné session | Jde o přenositelný princip, ne o číslo 12000 / 60 s? | Axiom 2, INV-4, C3 |
+| F3 | Generalizace vs. overfitting; n=3 = 3 reporty téže session rodiny, nikoli N≥5 dle CPM/P48 | Přežije přejmenování funkcí a přenos do jiného modulu? | CPM, P48, P54 |
+| F4 | GIGO / kvalita labelu; summary = šumovný label, fix se nevymýšlí | Chybí fix/test → DEFER, ne fakt | INV-3, INV-6 |
+| F5 | Dedup = leakage control; jiný incident + stejný mechanizmus → reuse rule_id | Screening CZ+EN, gt_get_entry, gt_list_rules | INV-1, INV-5 |
+| F6 | Information bottleneck: symptom→root_cause→fix→invariant, zahodit logy/kosmetiku | Nese položka trvalý invariant? | INV-4, P38, C4 |
+| F7 | K0 orákulum (test/drift) + lidský gate | Bez K0 a APPROVED → kandidát | INV-7, INV-9 |
+<!-- epistemic-rules:end -->
+
 ---
 
 ## 4. Workflow aktualizace (W1–W8)
@@ -107,6 +128,7 @@ ROLE A HRANICE
 - Produkuj pouze kandidáty a jejich screening. Nezapisuj do kanonického dokumentu, JSONL, rules ani meta; nečísluj finální GT/P ID.
 - Jsi syntaktický analytik: tvrzení bez evidence je reject. Nevymýšlej root cause, fix ani pravidlo.
 - Rozhoduje autor (architekt). Ty připravuješ podklad pro jeho schválení.
+- Epistemický rámec: při hodnocení použij F1–F7 (`gt_epistemic_rules()`): non-inferabilita, MDL/CR>1, generalizace, GIGO, dedup, information bottleneck, K0+gate.
 
 VSTUP
 - Kontext vývojové session: přepis konverzace, log, diff, commit range nebo jiné artefakty, které dostaneš v této zprávě nebo v přiložených souborech.
@@ -142,7 +164,7 @@ ANTI-PATTERNY (reject)
 VÝSTUPNÍ FORMÁT (JSON, UTF-8, bez markdown fence)
 {
   "session": {"scope": "...", "artifacts": ["..."]},
-  "catalog_snapshot": {"entries": 121, "rules": 106, "source_version": 24},
+  "catalog_snapshot": {"entries": 148, "rules": 125, "source_version": 25},
   "candidates": [
     {
       "local_id": "C1",
@@ -197,11 +219,12 @@ PRAVIDLA VÝSTUPU
 | Mechanismus | Kde | Funkce |
 |---|---|---|
 | `gt_update_guide()` | `mcp-retrieval/src/mcp_retrieval/server.py` | Vrací `principles` + `harvest_prompt` + `sha256`; volat na začátku každé aktualizace DB nebo session harvestu. |
+| `gt_epistemic_rules()` | `mcp-retrieval/src/mcp_retrieval/server.py`, `guide.py` | Parsuje kanonický blok §3.3 (F1–F7) a vrací `purpose`, `when_to_use`, `why_not_inferable`, `usage` + pravidla F1–F7 se `test` a `invariant`; volat při nové analýze kandidátů před accept/reject. |
 | Harvest prompt | tento dokument, §5 mezi markery | Základní instrukce pro analytického agenta nad dlouhým kontextem session. |
 | Kanonická data | `MCP_GROUND_TRUTH_postmortem_agregovany_v2.md` | Jediný zdroj pravdy GT entries a P-pravidel. |
 | Drift guard | `mcp-retrieval/src/mcp_retrieval/drift.py` | Kontrola kanon ↔ JSONL/rules/meta ↔ README/SKILL markery ↔ zrcadla; součástí je i kontrola existence tohoto guide. |
 | Skill | `.opencode/skills/gt-retrieval/SKILL.md` | Trigger + pointer: před aktualizací DB zavolej `gt_update_guide()`; principy nejsou duplikované ve skillu. |
-| Testy | `mcp-retrieval/tests/` | 51+ testů včetně drift guardu a testu `gt_update_guide()`. |
+| Testy | `mcp-retrieval/tests/` | 55 testů včetně drift guardu, testu `gt_update_guide()` a `gt_epistemic_rules()`. |
 
 ---
 
@@ -210,5 +233,6 @@ PRAVIDLA VÝSTUPU
 | Datum | Verze | Změna | Autor |
 |---|---|---|---|
 | 2026-12-27 | 1.0 | Vznik: formalizace invariantů, workflow aktualizace a harvest promptu | outpost2026 + agent |
+| 2026-12-27 | 1.1 | Přidán epistemický rámec F1–F7 (§3.3) + nástroj `gt_epistemic_rules()`; aktualizace kanonických dat na GT v25 (148/125) | outpost2026 + agent |
 
 *Living document. Změna principů = změna tohoto souboru; derived nástroje (tool, skill, README) se musí synchronizovat.*
