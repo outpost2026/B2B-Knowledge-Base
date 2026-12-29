@@ -1,6 +1,6 @@
 # MCP GROUND TRUTH — Agregovaná pitevní kniha
 
-**Datum:** 2026-12-27 | **Verze:** 25 (souborová generace v2; interní řada pokračuje z v1/v19)
+**Datum:** 2026-12-29 | **Verze:** 26 (souborová generace v2; interní řada pokračuje z v1/v19)
 **Účel:** Jediný zdroj pravdivých ponaučení z vývoje všech MCP serverů v portfoliu. Nahrazuje: linkedin_mcp_pitevni_kniha_v1.md, mcp_jobs_pitevni_kniha_v1.md, sdilena_pitevni_kniha_mcp.md, MCP_komplexni_analyza_a_strategie_v1.md (pouze postmortem části), pitevni_kniha_mcp_v1.md (cnc-tools).
 **Rozsah:** linkedin-mcp-custom, MCP-Jobs, mcp-local-server (cnc-tools), lichess-analyzer-mcp, GCP infrastructure (pitevni_kniha_v8), TEMP_KULTURA_DB (refresh_dashboards pipeline), Zakazky2026/hostice-vodochody (driveway HTML v4), cad2llm (SketchUp exporter + gate pipeline)
 **Určení:** Výukový materiál pro deva, instrukce pro LLM, ground truth pro rozhodování
@@ -10,6 +10,7 @@
 **Update v23:** Přidány GT-109..GT-111 (nový server `hostice-vodochody`, alias řada `zakazky-00N`: JScript/cscript test kontrakt, cross-language parity fixture, stale předpověď ve statickém HTML) + pravidla P100–P102; nová §3.9, §4 titulek P1–P102, §5 rozšířena na 87 checkpointů (sekce X), §7 na 72 položek, statistiky 114 (82/6/6/17/2/1); sync zrcadel `mcp-retrieval` + `ML_Ops_edukace` (gt_full.jsonl, gt_rules.json, gt_meta.json, gt_schema.json, gt_catalog_full_render.md), `gt_schema.json` enum serverů opraven (doplň `kultura-db` — drift od v22 + nový `hostice-vodochody`); header/footer verze 23 konzistentní (2026-10-09).
 **Update v24:** Přidány GT-112..GT-118 (nový server `cad2llm`, alias řada `cad2llm-00N`: idempotentní patch, exportní kontrakt, identita vs. cesta, persist boundary, kontejner vs. mesh, učení slovníku, role → system) + pravidla P103–P109; nová §3.10, §4 titulek P1–P109, §5 rozšířena na 94 checkpointů (sekce Y), §7 na 79 položek, statistiky 121 (86/6/9/17/2/1); sync zrcadel `mcp-retrieval` + `ML_Ops_edukace` (gt_full.jsonl, gt_rules.json, gt_meta.json, gt_schema.json — enum serverů doplněn o `cad2llm` — gt_catalog_full_render.md); header/footer verze 24 konzistentní (2026-11-04).
 **Update v25:** Přidány GT-119..GT-145 (server `lichess-analyzer`, harvest 2026-12-27 ze tří reportů; 27 entries = 21 source-read + 6 summary open gapů; A24 defer, A13 reject, A27 lokální poznámka) + pravidla P110–P128 (19 nových) a rozšíření P13, P19, P31, P42, P44, P58, P106; nová §3.11, §4 titulek P1–P128, §5 rozšířena na 113 checkpointů (sekce Z), §7 na 98 položek, statistiky 148 (104/7/10/24/2/1); screening 58 nových CZ+EN dotazů proti v24; sync zrcadel `mcp-retrieval` + `ML_Ops_edukace` (gt_full.jsonl, gt_rules.json, gt_meta.json, gt_catalog_full_render.md, kanonický dokument); header/footer verze 25 konzistentní (2026-12-27).
+**Update v26:** Přidány GT-146..GT-152 (server `lichess-analyzer`, harvest 2026-12-29 z vývoje human-feedback toolu + SQLite S-vrstvy; 7 entries source-read, extend GT-069 workaround) + pravidla P129–P130 a rozšíření P3, P29, P53, P80; nová §3.12, §4 titulek P1–P130, §5 rozšířena na 115 checkpointů, §7 na 100 položek, statistiky 155 (113/7/9/23/2/1); screening 23 CZ+EN dotazů proti v25, 10 kandidátů / 16 rejected, 2 defer (C2, C9); sync zrcadel `mcp-retrieval` + `ML_Ops_edukace` (gt_full.jsonl, gt_rules.json, gt_meta.json, gt_catalog_full_render.md, kanonický dokument); header/footer verze 26 konzistentní (2026-12-29).
 **Skill:** Před editací loadni `skill({name: "kb-workflow"})` → sekce Postmortem Workflow obsahuje pravidla pro konzistentní zápis GT/P a prevenci konfabulace.
 
 ---
@@ -36,7 +37,7 @@ Vyřešené rozpory statusů při agregaci: Entry 016 (Fixed), Entry 020 (Fixed)
 
 ## 3. Katalog chyb
 
-148 záznamů: GT-001..GT-145 (mezery GT-082/GT-084) + GT-GCP-001..005. V závorce původní ID ze zdrojového artefaktu.
+155 záznamů: GT-001..GT-152 (mezery GT-082/GT-084) + GT-GCP-001..005. V závorce původní ID ze zdrojového artefaktu.
 
 **Číslování a rezervace:** GT-082 a GT-084 nebyly přiděleny (mezera vznikla ve v10); P78/P79 neexistují; P84–P89 jsou rezervovány epistemické řadě (Gate protokol destruktivních operací). Sekce katalogu čísluje 3.1–3.3 a 3.5–3.11 (mezera 3.4 historická, zachována kvůli externím referencím).
 
@@ -573,8 +574,9 @@ Dvoufázový audit 2026-07-24: v1 twin scan (de novo, bez kodu) → 8 nálezů (
 **Symptom:** Nový tool registrován v Python/FastMCP, ale neviditelný v opencode client tool listu.
 **Root cause:** Host drží tool-list snapshot z prvního initialize handshaku; nerevaliduje při reconnectu/session refresh. Tool existuje v procesu (`app._tool_manager.list_tools()`), volatelný přímo, ale ne přes UI.
 **Workaround:** (1) Restart celého opencode (ne jen MCP server), (2) nebo přímé Python volání.
+**Fix (workaround, 2026-12-29):** V OpenCode V2 lze refresh tool listu běžící session vynutit experimentálním API `POST /api/experimental/mcp/{server}/disconnect` + `/connect` (respawn MCP procesu, nové PID; ověřeno na `lichess-analyzer`: 18 → 19 toolů včetně `lichess_human_feedback`; n=1, opencode 2.7.0). Restart serveru + session zůstává fallback.
 **Pravidlo:** P53
-**Provenance:** Overeno prakticky — list_tools neobsahuje analyze_pending (2026-07-26).
+**Provenance:** Overeno prakticky — list_tools neobsahuje analyze_pending (2026-07-26) · update 2026-12-29 — source-read/live session: API disconnect+connect respawn PID 5088/1624, 18 → 19 toolů (n=1, opencode 2.7.0)
 
 #### GT-070 (lichess-028): Pattern G (Color as modulator) — new pattern detection
 **Server:** lichess-analyzer | **Status:** Documented | **Typ:** Application logic — New pattern
@@ -1322,11 +1324,78 @@ echo "$USER ALL=(root) NOPASSWD: /sbin/shutdown" > /etc/sudoers.d/shutdown
 **Root cause:** Extension api() četl jen data.error a ignoroval data.detail; bridge RuntimeError neskládal llm.reason ani attempts[].error; worker_loop a GET catch pouze vrátily chybu volajícímu bez zápisu do sidecaru.
 **Fix:** api() přidává data.detail k chybě; generate_narrative skládá reason a provider errors do exception; worker/GET zapisují selhané pokusy do JSONL sidecaru narrative_failures.jsonl (ts, game_id, color, depth, narrative_depth, error); UI zobrazí konkrétní důvod místo obecné hlášky. Testy reason/log/detail v test_bridge a test_extension_background. D68 e3ac114.
 **Pravidlo:** P19
-**Provenance:** source-read — file: extension/background.js:25-47; file: scripts/bridge.py:757-781,909-922; file: scripts/bridge.py:1465-1482,2195-2205; file: extension/report.js:2369-2377; test: tests/test_bridge.py:1640-1674; tests/test_extension_background.py:94-103; commit: e3ac114
+**Provenance:** source-read — file: extension/background.js:25-47; file: scripts/bridge.py:757-781,909-922; file: scripts/bridge.py:1465-1482,2195-2205; file: extension/report.js:2369-2377; test: tests/test_bridge.py:1640-1674; test: tests/test_extension_background.py:94-103; commit: e3ac114
+
+### 3.12 lichess-analyzer-mcp — Human feedback tool & SQLite S-layer harvest (2026-12-29)
+
+Řada GT-146..GT-152 (nepřekrývá se s GT-001..GT-145 ani s GT-GCP-001..005). Přidána 2026-12-29 z harvestu celého vlákna (2026-12-28..29, 491 zpráv; commity `d348992`, `cd8ebb8`, `0b544f3`, `dbfa6b8`, `31f4b91`; handoff `afa4f00`): 10 kandidátů / 16 rejected + 23 CZ+EN screening dotazů proti katalogu v25; autor schválil 8 (7 nových entries + extend GT-069), 2 defer (C2 `has_note`/`comment` field mismatch, C9 `data_dir` z `dirname(reports_dir)`). Aliases: `lichess-066..072`. Rozšířena pravidla P3, P29, P53, P80; nová pravidla P129, P130.
+
+#### GT-146 (lichess-066): PGN clock regex misparsuje černé tahy — chybí black time_budget eventy
+**Server:** lichess-analyzer | **Status:** Fixed | **Typ:** Parsing — PGN clock regex varianta
+
+**Symptom:** P0 event store: `parse_pgn_clocks` vrátil pro partii WiRmSpup 34 záznamů místo 67 a `mover_color == "black"` byl prázdný; černý hráč neměl žádné `time_budget` eventy, přestože PGN obsahuje `1... e5 {[%clk ...]}`. Events 63 místo 64, v logu žádná chyba.
+**Root cause:** Regex `(\d+)\.(\.\.\.)?` zkonzumuje první tečku a volitelná skupina pak očekává další tři tečky; u `1...` zbývají jen dvě, takže černý tah nikdy nematchne. `black` se navíc odvozoval z `group(2) is not None`.
+**Fix:** Jedna alternace pokrývající celý prefix: `(\d+)(\.\.\.|\.)\s+...`; `black = match.group(2) == "..."`; test white+black (`test_parse_pgn_clocks_white_and_black`). Po fixu events 64.
+**Pravidlo:** P80
+**Provenance:** source-read — file: src/lichess_analyzer_mcp/services/human_feedback_retrieval.py:70,239-275; test: tests/test_human_feedback_retrieval.py:338; commit: d348992; session_quote: 2026-12-28 parse_pgn_clocks(WiRmSpup) 34 entries, black rows [], po fixu events=64
+
+#### GT-147 (lichess-067): Import server.py v testu načte .env do os.environ — pořadím podmíněné selhání LLM testů
+**Server:** lichess-analyzer | **Status:** Fixed | **Typ:** Testing — import-time side effect
+
+**Symptom:** Full pytest po přidání toolu: selhání testů, které předpokládají žádné API klíče (LLM pipeline testy izolovaně prošly); výsledek závisel na pořadí testů.
+**Root cause:** `server.py:13-27` při importu načítá repo `.env` a zapisuje chybějící klíče do `os.environ`. Test importoval `server` kvůli registraci všech toolů → API klíče unikly do pytest procesu; pořadí testů rozhodlo o výsledku.
+**Fix:** Test importuje jen tool modul (`from lichess_analyzer_mcp.tools import human_feedback`) a `app`, ne `server.py`; komentář na tests/test_human_feedback_tool.py:565. Po fixu full suite 1078 passed. Import-time `.env` side effect v `server.py` zůstává architektonické riziko.
+**Pravidlo:** P129
+**Provenance:** source-read — file: src/lichess_analyzer_mcp/server.py:13-27; file: tests/test_human_feedback_tool.py:565; commit: dbfa6b8; session_quote: 2026-12-29 full suite fail pořadím, izolovaně pass, po fixu 1078 passed
+
+#### GT-148 (lichess-068): Sync s prázdným/špatným data_dir vymazal S-layer tabulky SQLite
+**Server:** lichess-analyzer | **Status:** Fixed | **Typ:** SQLite — destruktivní sync guard
+
+**Symptom:** Bridge test / špatný `data_dir`: `sync_human_feedback` s prázdnými zdroji provedl DELETE+INSERT S-layer tabulek (human_notes/human_games/human_events/store_meta); derived archiv S-vrstvy byl prázdný.
+**Root cause:** Sync neměl guard na prázdný zdroj: při 0 eventech a 0 raw docs přesto přepsal derived tabulky. Custom/neplatný `data_dir` tak mohl vymazat produkční derived archiv; prázdný vstup nebyl rozlišitelný od validního prázdného stavu.
+**Fix:** Guard před zápisem: `if not events and not raw_docs` → `{ok: false, skipped: true, reason: "no_source_data"}` + warning; MCP sync navíc odmítne `no_reviewed_games` před vytvořením P0 souborů. Testy: test_sync_human_feedback_empty_data_dir_does_not_wipe_tables, test_sync_refuses_without_reviewed_games_and_status_flags_review. Commit dbfa6b8.
+**Pravidlo:** P130
+**Provenance:** source-read — file: scripts/analytics_db.py:1209-1225; file: src/lichess_analyzer_mcp/services/human_feedback.py:456; test: tests/test_analytics_db.py:802; test: tests/test_human_feedback_tool.py:301; commit: dbfa6b8
+
+#### GT-149 (lichess-069): Read-only status na SQLite otevíral DB přes zapisující helper — nutné ?mode=ro
+**Server:** lichess-analyzer | **Status:** Fixed | **Typ:** SQLite — read-only freshness probe
+
+**Symptom:** Read-only MCP akce `lichess_human_feedback status` volala `human_archive_summary` → `_connect(db_path)`, které při chybějící/legacy DB spustí SCHEMA a `_ensure_columns`; read-only cesta tak vytvořila DB nebo zapsala migraci.
+**Root cause:** Read-only operace použila zapisující connection helper; `sqlite3.connect(path)` soubor vytvoří a schema run je write.
+**Fix:** `_sqlite_freshness` otevírá `sqlite3.connect(Path(db_path).resolve().as_uri() + "?mode=ro", uri=True)`; chybějící `store_meta` vrací stale `s_layer_tables_missing`; test na legacy DB bez S-layer tabulek (`test_status_read_only_on_legacy_db_without_s_layer_tables`). Commit dbfa6b8.
+**Pravidlo:** P3
+**Provenance:** source-read — file: src/lichess_analyzer_mcp/services/human_feedback.py:220-246; test: tests/test_human_feedback_tool.py:465; commit: dbfa6b8
+
+#### GT-150 (lichess-070): eval_report bez dataset_sha256 — stale eval artefakt nerozpoznatelný
+**Server:** lichess-analyzer | **Status:** Fixed | **Typ:** Cache — eval artifact identity
+
+**Symptom:** Live status po přidání toolu: `p0.eval` stale, protože starý `eval_report.json` neměl `dataset_sha256`; bez hashe nešlo poznat, k jakému datasetu se metriky vztahují.
+**Root cause:** `evaluate_retrieval` ukládal metriky bez identity datasetu (hash byl jen v `dataset_meta`); derived artefakt eval nebyl svázán se vstupem.
+**Fix:** `evaluate_retrieval` vrací `dataset_sha256 = dataset_hash(events, games)`; `feedback_sync` auto-refreshuje existující eval (`include_eval=True` nebo soubor existuje), status porovnává hash. Testy: test_status_detects_stale_artifacts_and_auto_refreshes_existing_eval, test_generate_queries_and_logo_eval. Commit dbfa6b8.
+**Pravidlo:** P58
+**Provenance:** source-read — file: src/lichess_analyzer_mcp/services/human_feedback_retrieval.py:1286; test: tests/test_human_feedback_tool.py:399; test: tests/test_human_feedback_retrieval.py:454; commit: dbfa6b8
+
+#### GT-151 (lichess-071): Raw human_notes obsah chyběl v cache identitě — edit bez změny updated zůstal fresh
+**Server:** lichess-analyzer | **Status:** Fixed | **Typ:** Cache — raw notes content identity
+
+**Symptom:** Edit textu poznámky v `data/human_notes/*.json` bez změny `updated` → SQLite `store_meta` tvrdilo fresh; freshness chytal jen timestamp drift.
+**Root cause:** `dataset_sha256` pokrývá jen review-derived events/games; `store_meta` neměl hash raw notes obsahu. `updated` timestamp je nespolehlivý/nepovinný.
+**Fix:** `notes_sources_sha256()` byte-exact hash `human_notes/*.json`; `human_feedback_notes_sha256` v `store_meta`; freshness reasons `notes_hash_missing` / `notes_changed_since_sync`. Testy: test_raw_note_edit_without_timestamp_change_marks_sqlite_stale, test_notes_sources_sha256_is_content_identity. Commit 31f4b91.
+**Pravidlo:** P58
+**Provenance:** source-read — file: src/lichess_analyzer_mcp/services/human_feedback_retrieval.py:1317-1335; file: scripts/analytics_db.py:1492; file: src/lichess_analyzer_mcp/services/human_feedback.py:269-278; test: tests/test_human_feedback_tool.py:645; test: tests/test_human_feedback_retrieval.py:574; commit: 31f4b91
+
+#### GT-152 (lichess-072): Editable install .pth obsahuje jen <repo>/src — scripts.* import padá mimo repo cwd
+**Server:** lichess-analyzer | **Status:** Fixed | **Typ:** Packaging — editable install sys.path
+
+**Symptom:** `feedback_sync` z `%TEMP%` (jiný cwd / konzolový server): status partial, `sqlite.ok=false`, `ModuleNotFoundError: No module named 'scripts.analytics_db'`; stejný latentní problém v `deep_history.py` → prázdná historie.
+**Root cause:** `pip install -e .` se src layoutem vystavuje na sys.path jen `<repo>/src`; `scripts` je repo-root balíček → mimo cwd repa (kde pytest/mcp_call root doplní) import selže; uvnitř MCP serveru vždy.
+**Fix:** Explicitní insert repo rootu na `sys.path` před importem scripts (`human_feedback.py:419-425`, `deep_history.py:57-62`); subprocess test z cwd != repo; warning log v deep_history. Commit 31f4b91.
+**Pravidlo:** P29
+**Provenance:** source-read — file: src/lichess_analyzer_mcp/services/human_feedback.py:419-425; file: src/lichess_analyzer_mcp/services/deep_history.py:57-62; test: tests/test_human_feedback_tool.py:696; commit: 31f4b91
 
 ---
 
-## 4. Průřezová pravidla P1–P128 + P-GCP-01..05 (kanon; P84–P89 rezervovány epistemické řadě)
+## 4. Průřezová pravidla P1–P130 + P-GCP-01..05 (kanon; P84–P89 rezervovány epistemické řadě)
 
 ### P1 — Paralelizace
 Jakmile tool iteruje N>1 nezávislých zdrojů (repozitáře, soubory, API), použij `ThreadPoolExecutor`. Počet workerů: min(4, N). I/O-bound operace skálují lineárne do ~8 vláken.
@@ -1336,6 +1405,8 @@ Subprocess timeout v MCP toolu musí být max 25% MCP client timeoutu. Client ti
 
 ### P3 — Read-only locky
 Kazdý read-only subprocess call (git, grep, diff) používej `["git", "--no-optional-locks"]`. Eliminuje filesystem lock contention.
+
+**Aktualizace (GT-149):** read-only status nad SQLite neotevírej přes helper, který vytváří/migruje DB (`sqlite3.connect(path)` soubor vytvoří); použij URI `?mode=ro` (`uri=True`) a legacy DB bez S-layer tabulek testuj jako stale, ne jako migraci. Reference: GT-149.
 
 ### P4 — JSON defenziva
 Kazdý JSON state deserializer: `try/except` + `isinstance(v, dict)` guard + auto-repair. Počítej s corrupt daty.
@@ -1477,6 +1548,8 @@ if __name__ == "__main__":
 
 **Rozsireni:** Po `pip install -e .` se `src` layoutem over `.pth` obsahuje project root, nejen `src/`.
 
+**Aktualizace (GT-152):** editable install se `src` layoutem vystavuje na `sys.path` jen `<repo>/src`; `scripts` je repo-root balíček, takže mimo cwd repa (i v MCP serveru) import selže. Vlož repo root na `sys.path` před importem repo-root balíčků; K0 = subprocess test z cwd != repo. Reference: GT-152.
+
 ### P30 — LLM response format fallback
 `data["choices"][0]["message"]["content"]` není univerzální. Cerebras pouzívá `reasoning` místo `content`. Pouzívat `msg.get("content") or msg.get("reasoning")`.
 
@@ -1555,6 +1628,8 @@ Každý tool závislý na per-game cache musí před zpracováním zkontrolovat 
 ### P53 — MCP tool list je initialize snapshot
 Po přidání nového toolu: (1) restart MCP server, (2) restart opencode session, (3) ověř v `list_tools`. Tool list se neaktualizuje za běhu. Reference: GT-069.
 
+**Aktualizace (GT-069):** v OpenCode V2 lze refresh tool listu běžící session vynutit experimentálním API `POST /api/experimental/mcp/{server}/disconnect` + `/connect` (respawn MCP procesu; n=1, opencode 2.7.0). Restart serveru + session zůstává fallback. Reference: GT-069.
+
 ### P54 — Pattern discovery validace
 Nový pattern musí být validován: (a) N >= 30 pro statistickou signifikanci, (b) ratio >= 1.4 pro praktickou relevanti, (c) potvrzen v 2+ nezávislých analýzách. Reference: GT-070.
 
@@ -1631,6 +1706,8 @@ Bot-detekce (Seznam.cz) reaguje na kombinaci `User-Agent` + `Accept` hlavičky �
 
 ### P80 — Unicode-aware parsing regionálních formátů
 Při parsování textových dat s regionálními formáty testuj regex proti reálným datům včetně Unicode variací (en-dash U+2013, non-breaking space U+00A0, různé quote znaky). Nikdy nepředpokládej ASCII-only vstup v multilingual scraping pipeline. En-dash a hyphen-minus jsou vizuálně identické — nutný DB audit, ne vizuální kontrola kódu. Reference: GT-095.
+
+**Aktualizace (GT-146):** testuj regex i na syntaktické varianty téhož zápisu (např. PGN `1.` vs `1...`); alternaci zachyť celou (`(\.\.\.|\.)`, delší první) a variantu odvoď z hodnoty skupiny — zkonzumovaný literál + volitelná skupina část záznamů tiše zahodí. Reference: GT-146.
 
 ### P81 — Cross-portal dedup signál: title+company, ne URL
 Cross-portal analytika nikdy nepoužívá URL jako dedup klíč (každý portál má unikátní URL schéma → overlap metrika vždy 0). Používej title+company (nebo fuzzy_title+fuzzy_company). URL-based dedup platí jen uvnitř jednoho portálu. Reference: GT-096.
@@ -1762,6 +1839,12 @@ Operační docs gate musí ověřit, že aktivní CURRENT STATE odkaz je jediný
 ### P128 — Kanonická dokumentace musí mít jeden verzovaný snapshot a průběžně se aktualizovat
 Verze kontraktu uváděj na jednom autoritativním místě a odkazy z ostatních dokumentů na něj; při každém bumpu aktualizuj i staré summary odkazy. Do docs budgetu nepřidávej další append bez nahrazení/zkrácení zastaralého textu. Reference: GT-144.
 
+### P129 — Test nesmí importovat entrypoint s import-time side efektem na globální stav
+Import server entrypointu (`server.py`) může spustit import-time side effecty (např. načtení `.env` do `os.environ`) a kontaminovat celý testovací proces; selhání pak závisí na pořadí testů. Test importuje nejmenší jednotku (tool modul, `app`) a entrypoint jen v E2E/registry testu s izolovaným env (`monkeypatch.delenv`). Reference: GT-147.
+
+### P130 — Destruktivní sync/rebuild odmítne prázdný nebo chybějící zdroj
+Sync/rebuild nesmí mazat derived data, když je zdroj prázdný, chybějící nebo špatně nakonfigurovaný. Nejprve ověř existenci a počet zdrojových záznamů; při nule skonči `skipped` (`ok=false`, `reason=no_source_data`) bez zápisu. Prázdný vstup nesmí být nerozlišitelný od platného prázdného stavu. Reference: GT-148.
+
 ### P-GCP-01 — Při 403 v GCP ověřit všech 5 autentizačních vrstev
 IAM role → Access Scopes (nejčastější příčina) → Metadata Server identity → Workspace vs Cloud scope mismatch → Service Account quota. Nejčastější selhání: vrstva 2 nebo 4. Reference: GT-GCP-001.
 
@@ -1779,7 +1862,7 @@ Při zacyklení v chybách >30 minut: smazat poškozený soubor → vložit ově
 
 ---
 
-## 5. Diagnostický filtr — 113 checkpointů
+## 5. Diagnostický filtr — 115 checkpointů
 
 ### A — Časové konstanty
 1. Je subprocess timeout kratsí nez MCP client timeout? (P2)
@@ -1952,6 +2035,8 @@ Při zacyklení v chybách >30 minut: smazat poškozený soubor → vložit ově
 111. Přijímá editor náhradní výstup jen když hard violations jsou podmnožinou původních, ne podle počtu? (P126)
 112. Kontroluje docs gate jediný CURRENT STATE pointer, verze vs kód a SUPERSEDED staré handoffy? (P127)
 113. Má kanonická dokumentace jeden verzovaný snapshot a nahrazuje zastaralý text místo appendu nad budget? (P128)
+114. Importuje test nejmenší jednotku bez import-time side efektu entrypointu na globální env (žádný `.env` leak mezi testy)? (P129)
+115. Odmítne destruktivní sync/rebuild prázdný nebo chybějící zdroj bez zápisu (`no_source_data`)? (P130)
 
 
 ---
@@ -2105,6 +2190,8 @@ Při zakládání nového MCP repozitáře:
 96. Náhradní výstup se přijímá podle množiny hard violations, ne podle počtu (P126). Source: GT-142.
 97. Docs/state gate kontroluje CURRENT STATE pointer a verze vs kód, ne jen count/hash (P127). Source: GT-143.
 98. Kanonická dokumentace má jeden verzovaný snapshot a nahrazuje zastaralý text místo appendu (P128). Source: GT-144.
+99. Test importuje nejmenší jednotku bez import-time side efektu entrypointu na globální env (P129). Source: GT-147.
+100. Destruktivní sync/rebuild odmítne prázdný nebo chybějící zdroj bez zápisu (P130). Source: GT-148.
 
 ---
 
@@ -2112,17 +2199,17 @@ Při zakládání nového MCP repozitáře:
 
 | Metrika | Hodnota |
 |---------|---------|
-| Celkem GT | **148** (GT-001..GT-145, mezery GT-082/GT-084 + GT-GCP-001..GT-GCP-005) |
-| Fixed (vč. „Fixed / Mitigated", „Fixed (policy)") | 106 |
+| Celkem GT | **155** (GT-001..GT-152, mezery GT-082/GT-084 + GT-GCP-001..GT-GCP-005) |
+| Fixed (vč. „Fixed / Mitigated", „Fixed (policy)") | 113 |
 | Implemented | 7 |
 | Mitigated | 9 |
 | Documented | 23 |
 | Workaround | 2 |
 | Pending | 1 |
-| **Kontrolní součet** | **148** |
+| **Kontrolní součet** | **155** |
 
-Rozpad: environment/CI 11 · application logic 64 · cross-repo 17 · cross-LLM audit 5 (GT-061..065) · DBCL Phase 2 7 (GT-071..077) · data-correctness batch 1 (GT-079) · ASCII-NOM 1 (GT-080) · engine adaptive cache 1 (GT-106) · GCP infra 5 (GT-GCP-001..005) · kultura-db 2 (GT-107..108) · hostice-vodochody 3 (GT-109..111) · cad2llm 7 (GT-112..118) · lichess narrative/accuracy harvest 27 (GT-119..GT-145; 21 source-read + 6 summary open gapů).
+Rozpad: environment/CI 11 · application logic 64 · cross-repo 17 · cross-LLM audit 5 (GT-061..065) · DBCL Phase 2 7 (GT-071..077) · data-correctness batch 1 (GT-079) · ASCII-NOM 1 (GT-080) · engine adaptive cache 1 (GT-106) · GCP infra 5 (GT-GCP-001..005) · kultura-db 2 (GT-107..108) · hostice-vodochody 3 (GT-109..111) · cad2llm 7 (GT-112..118) · lichess narrative/accuracy harvest 27 (GT-119..GT-145; 21 source-read + 6 summary open gapů) · lichess human-feedback harvest 7 (GT-146..GT-152, source-read).
 
 ---
 
-*MCP_GROUND_TRUTH_postmortem_agregovany_v2.md — 2026-08-31 — v21 (souborová generace v2) — trim iterace A nad v1/v19 dle sémantické analýzy 2026-08-26 + update 2026-08-31: (1) dedup `Pravidlo:` textů entrií → ukazatele, kanonický text výhradně §4; (2) kanonizace P80–P83 a P90–P97 do §4 (ve v1 definovány pouze inline); (3) odstranění duplicitního footer changelogu, per-version poznámek ve statistikách a sebekorekčního narrativu (plná historie verzí = git log repa; komprese −30 % při zachování 109 GT záznamů, 49 Provenance polí a všech file:line referencí); (4) integritní opravy: titulek §4 (P1–P97), titulek §5 (82 checkpointů), reference GT-083 P71→P70, dokumentace mezer GT-082/GT-084 a P78/P79, stale rozsah v úvodu §3.7 + GT-106/P97 (engine adaptive cache, batch 20 měření). Originál v1 zachován do validace v2 (rozhodnutí autora 2026-08-26); po validaci přesunout do `_ARCHIVE/`. Header/footer verze 21 konzistentní. — update 2026-09-25 (v22): (5) přidány GT-107..GT-108 (nový server `kultura-db`: runner exit-code kontrakt + ASCII-only `.ps1` invariant) a pravidla P98/P99, nová §3.8, §4 titulek P1–P99, §5 rozšířena na 84 checkpointů (sekce W), §7 na 69 položek, statistiky 111/Documented 20/51 Provenance polí, sync zrcadel `mcp-retrieval` + `ML_Ops_edukace`; header/footer verze 22 konzistentní. — update 2026-10-09 (v23): (6) přidány GT-109..GT-111 (nový server `hostice-vodochody`, aliases `zakazky-00N`: JScript/cscript test kontrakt, cross-language parity fixture, stale předpověď ve statickém HTML) a pravidla P100–P102, nová §3.9 (screening: 12 dotazů gt_search proti 111 entrím, ~8 zamítnuto jako inferovatelných), §4 titulek P1–P102, §5 rozšířena na 87 checkpointů (sekce X), §7 na 72 položek, statistiky 114 (82/6/6/17/2/1)/54 Provenance polí, sync zrcadel `mcp-retrieval` + `ML_Ops_edukace` (gt_full.jsonl, gt_rules.json, gt_meta.json, gt_schema.json — enum serverů doplněn o `kultura-db` drift + `hostice-vodochody` — gt_catalog_full_render.md); header/footer verze 23 konzistentní. — update 2026-11-04 (v24): (7) přidány GT-112..GT-118 (nový server `cad2llm`, aliases `cad2llm-00N`: idempotentní patch, exportní kontrakt, identita vs. cesta, persist boundary, kontejner vs. mesh, učení slovníku, role → system) a pravidla P103–P109, nová §3.10 (screening: 10 dotazů gt_search proti 114 entrím, sekundární kandidáti odloženy na GT-119+), §4 titulek P1–P109, §5 rozšířena na 94 checkpointů (sekce Y), §7 na 79 položek, statistiky 121 (86/6/9/17/2/1), sync zrcadel `mcp-retrieval` + `ML_Ops_edukace` (gt_full.jsonl, gt_rules.json, gt_meta.json, gt_schema.json — enum serverů doplněn o `cad2llm` — gt_catalog_full_render.md); header/footer verze 24 konzistentní. — update 2026-12-27 (v25): (8) přidány GT-119..GT-145 (server `lichess-analyzer`, harvest 2026-12-27 ze tří reportů: 27 entries = 21 source-read + 6 summary open gapů; A24 defer, A13 reject, A27 lokální poznámka) a pravidla P110–P128 (19 nových) a rozšíření P13, P19, P31, P42, P44, P58, P106, nová §3.11, §4 titulek P1–P128, §5 rozšířena na 113 checkpointů (sekce Z), §7 na 98 položek, statistiky 148 = 104/7/10/24/2/1, screening 58 nových CZ+EN dotazů proti v24; sync zrcadel `mcp-retrieval` + `ML_Ops_edukace` (gt_full.jsonl, gt_rules.json, gt_meta.json, gt_catalog_full_render.md, kanonický dokument); header/footer verze 25 konzistentní.*
+*MCP_GROUND_TRUTH_postmortem_agregovany_v2.md — 2026-08-31 — v21 (souborová generace v2) — trim iterace A nad v1/v19 dle sémantické analýzy 2026-08-26 + update 2026-08-31: (1) dedup `Pravidlo:` textů entrií → ukazatele, kanonický text výhradně §4; (2) kanonizace P80–P83 a P90–P97 do §4 (ve v1 definovány pouze inline); (3) odstranění duplicitního footer changelogu, per-version poznámek ve statistikách a sebekorekčního narrativu (plná historie verzí = git log repa; komprese −30 % při zachování 109 GT záznamů, 49 Provenance polí a všech file:line referencí); (4) integritní opravy: titulek §4 (P1–P97), titulek §5 (82 checkpointů), reference GT-083 P71→P70, dokumentace mezer GT-082/GT-084 a P78/P79, stale rozsah v úvodu §3.7 + GT-106/P97 (engine adaptive cache, batch 20 měření). Originál v1 zachován do validace v2 (rozhodnutí autora 2026-08-26); po validaci přesunout do `_ARCHIVE/`. Header/footer verze 21 konzistentní. — update 2026-09-25 (v22): (5) přidány GT-107..GT-108 (nový server `kultura-db`: runner exit-code kontrakt + ASCII-only `.ps1` invariant) a pravidla P98/P99, nová §3.8, §4 titulek P1–P99, §5 rozšířena na 84 checkpointů (sekce W), §7 na 69 položek, statistiky 111/Documented 20/51 Provenance polí, sync zrcadel `mcp-retrieval` + `ML_Ops_edukace`; header/footer verze 22 konzistentní. — update 2026-10-09 (v23): (6) přidány GT-109..GT-111 (nový server `hostice-vodochody`, aliases `zakazky-00N`: JScript/cscript test kontrakt, cross-language parity fixture, stale předpověď ve statickém HTML) a pravidla P100–P102, nová §3.9 (screening: 12 dotazů gt_search proti 111 entrím, ~8 zamítnuto jako inferovatelných), §4 titulek P1–P102, §5 rozšířena na 87 checkpointů (sekce X), §7 na 72 položek, statistiky 114 (82/6/6/17/2/1)/54 Provenance polí, sync zrcadel `mcp-retrieval` + `ML_Ops_edukace` (gt_full.jsonl, gt_rules.json, gt_meta.json, gt_schema.json — enum serverů doplněn o `kultura-db` drift + `hostice-vodochody` — gt_catalog_full_render.md); header/footer verze 23 konzistentní. — update 2026-11-04 (v24): (7) přidány GT-112..GT-118 (nový server `cad2llm`, aliases `cad2llm-00N`: idempotentní patch, exportní kontrakt, identita vs. cesta, persist boundary, kontejner vs. mesh, učení slovníku, role → system) a pravidla P103–P109, nová §3.10 (screening: 10 dotazů gt_search proti 114 entrím, sekundární kandidáti odloženy na GT-119+), §4 titulek P1–P109, §5 rozšířena na 94 checkpointů (sekce Y), §7 na 79 položek, statistiky 121 (86/6/9/17/2/1), sync zrcadel `mcp-retrieval` + `ML_Ops_edukace` (gt_full.jsonl, gt_rules.json, gt_meta.json, gt_schema.json — enum serverů doplněn o `cad2llm` — gt_catalog_full_render.md); header/footer verze 24 konzistentní. — update 2026-12-27 (v25): (8) přidány GT-119..GT-145 (server `lichess-analyzer`, harvest 2026-12-27 ze tří reportů: 27 entries = 21 source-read + 6 summary open gapů; A24 defer, A13 reject, A27 lokální poznámka) a pravidla P110–P128 (19 nových) a rozšíření P13, P19, P31, P42, P44, P58, P106, nová §3.11, §4 titulek P1–P128, §5 rozšířena na 113 checkpointů (sekce Z), §7 na 98 položek, statistiky 148 = 104/7/10/24/2/1, screening 58 nových CZ+EN dotazů proti v24; sync zrcadel `mcp-retrieval` + `ML_Ops_edukace` (gt_full.jsonl, gt_rules.json, gt_meta.json, gt_catalog_full_render.md, kanonický dokument); header/footer verze 25 konzistentní. — update 2026-12-29 (v26): (9) přidány GT-146..GT-152 (server `lichess-analyzer`, harvest human-feedback toolu + SQLite S-vrstvy: 7 entries source-read, extend GT-069 workaround API refresh; 10 kandidátů / 16 rejected / 2 defer) a pravidla P129–P130 + rozšíření P3, P29, P53, P80, nová §3.12, §4 titulek P1–P130, §5 rozšířena na 115 checkpointů, §7 na 100 položek, statistiky 155 (113/7/9/23/2/1), screening 23 CZ+EN dotazů proti v25; sync zrcadel `mcp-retrieval` + `ML_Ops_edukace` (gt_full.jsonl, gt_rules.json, gt_meta.json, gt_catalog_full_render.md, kanonický dokument); header/footer verze 26 konzistentní.*
